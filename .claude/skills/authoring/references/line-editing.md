@@ -75,7 +75,7 @@ A missing explanation is first a suspect claim. Before you ask for the explanati
 
 - **Remove whole units.** Remove the sentence, bullet, table row, paragraph or complete bracketed aside that carries the defect. Never cut a fragment out of a sentence that stays, because the cut strands a subject or breaks the line. When the unit has to stay, reword the sentence so the defective part is gone.
 - **Never condense what stays.** Rewriting a passage shorter makes you the author of wording the page never had. Removal is always available, and compression is never a repair.
-- **Unpack compression** with explain and rewrite in `SKILL.md`, naming the actor and the relation.
+- **Unpack compression.** Write the compressed sentence's meaning in plain words, then rewrite the sentence from that meaning, naming the actor and the relation. Keep every claim the sentence holds, and keep the source sentence when the candidate loses a claim. Explain and Rewrite in `SKILL.md` rewrites whole paragraphs, and runs on a page the author wrote only when the author asks.
 - **Split at the seam.** A paragraph with two jobs breaks at the seam between them, with no word changed.
 - **List with the same words.** A list keeps the words of the sentence in the same order.
 - **Move a condition whole.** A condition moved before what the condition governs keeps every word and its scope, and `if`, `only if`, `unless` and `after` stay distinct. When the text does not settle which action a condition governs, the scope is a question.

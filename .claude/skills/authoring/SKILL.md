@@ -1,10 +1,10 @@
 ---
 name: authoring
-description: 'Plan a new technical page or slide deck with the author from the material the author points at, then hand the drafting to a fresh agent that writes only from the agreed plan; line edit an existing page against a line-edit plan; or write a short artefact (a pull request body, a ticket or a commit message), all to the house writing standard. Puts every open point to the author as a question in one batch, and hands over the word counts and open questions. Triggers: "/authoring", "plan a page", "plan a deck", "help me plan this document", "write this page from the plan", "draft the document from my plan", "line edit this page", "write the pull request body", "write the ticket", "write the commit message". NOT for choosing the material, fact checking, synthesising analysis, review findings or scores, creating the pull request, commit or Jira issue itself (pr, commit, jira), or Mermaid syntax (mermaid-check). Distinct from /init, which scaffolds CLAUDE.md.'
+description: 'Plan a new technical page or slide deck with the author from the material the author points at, hand the drafting to a fresh agent that writes only from the agreed plan, then rewrite every paragraph of the draft from what the paragraph is trying to say (explain and rewrite); run explain and rewrite again on any page on request; line edit an existing page against a line-edit plan; or write a short artefact (a pull request body, a ticket or a commit message), all to the house writing standard. Puts every open point to the author as a question in one batch, and hands over the word counts and open questions. Triggers: "/authoring", "plan a page", "plan a deck", "help me plan this document", "write this page from the plan", "draft the document from my plan", "explain and rewrite this", "rewrite this section", "rewrite every paragraph", "line edit this page", "write the pull request body", "write the ticket", "write the commit message". NOT for choosing the material, synthesising analysis, review findings or scores, creating the pull request, commit or Jira issue itself (pr, commit, jira), or Mermaid syntax (mermaid-check). Distinct from /init, which scaffolds CLAUDE.md.'
 ---
 
 # Authoring
-authoring plans a new page or slide deck with the author, hands the drafting to a fresh agent that writes from the agreed plan, line edits a page that has a plan, and writes short artefacts, applying the team's standard the same way every time. The plan is the only source of content for drafting. A point the plan does not support goes to the author as a question and is never filled by you or the drafting agent. authoring does not check facts or synthesise analysis: the author chooses the material and owns every judgement about content, including whether a claim is true.
+authoring plans a new page or slide deck with the author, hands the drafting to a fresh agent that writes from the agreed plan, rewrites every paragraph of the draft from what the paragraph is trying to say, line edits a page that has a plan, and writes short artefacts, applying the team's standard the same way every time. The plan is the only source of content for drafting. A point the plan does not support goes to the author as a question and is never filled by you or the drafting agent. authoring does not choose the material or synthesise analysis: the author owns every judgement about content. The rewrite checks that each claim it keeps says what the claim's source says, and sends any other claim to the author.
 
 **Bash call hygiene:** one command per Bash call, and paths relative to the workspace root, such as `.claude/tools/...`. Full rules: [agent-skills.md](../../best-practices/skills/agent-skills.md).
 
@@ -14,6 +14,7 @@ authoring plans a new page or slide deck with the author, hands the drafting to 
 | --- | --- |
 | A new page or slide deck with no agreed plan | Planning a Document, then Writing a Document |
 | A new document with a full plan the author agrees | Writing a Document |
+| A draft or page the author asks to have explained and rewritten | Explain and Rewrite |
 | An existing page whose wording needs improving | Line Editing a Document |
 | A pull request body, a ticket or a commit message | Writing a Short Artefact |
 
@@ -45,15 +46,16 @@ Follow [planning.md](references/planning.md). The planning conversation reads th
 1. **Start.** Read the plan against `plan-template.md`, and draft only from a complete plan, as the template's completeness rules define. On any missing part, stop.
 2. **Hand the drafting to a fresh agent.** Start the drafting agent with the Agent tool and give the agent a name with the tool's `name` parameter, so that stage 3 can send the author's answers to that agent. The brief gives five paths: the plan, `writing.md`, `language.md`, this `SKILL.md` and the path for the draft. The brief tells the agent to read the plan, `writing.md` and `language.md` in full, to read only "The Drafting Brief" and the sections that brief names from `SKILL.md`, and to read no other file except through the mermaid-check skill. The brief carries no material, no summary of the planning conversation and no fact of your own, because drafting writes only from the plan.
 3. **Questions.** The agent returns the draft with its open points. Put every open point to the author in one batch, in the question form, and record each answer in the plan's Open Items. Send the answers to the named agent with SendMessage, so the agent replaces each placeholder from the plan and runs the closing pass again. An answer that changes a section's point reopens the plan: return to Planning a Document, then start a fresh drafting agent from the changed plan.
-4. **Hand over.** Write the hand-over report from the word count and open points the agent returns.
+4. **Rewrite.** Once the draft has no placeholder left, run Explain and Rewrite on the whole draft yourself, without prompting the author. This stage is mandatory, because a draft written from plan items reads as items joined into sentences. You run it, not the drafting agent, because you hold the sources the plan's items name.
+5. **Hand over.** Write the hand-over report from the word counts before and after the rewrite, the units the rewrite dropped, and any open point.
 
 ## The Drafting Brief
 
-You draft one document from its plan. Read the plan, `writing.md` and `language.md` in full. From `SKILL.md`, read only this section and the sections listed here: "Checks", "The Reverse Outline", "Explain and Rewrite", "The Question Form", "The Closing Pass" and "Resolving a Standard Breach". Read no other file except through the mermaid-check skill. Write the draft to the path the brief gives.
+You draft one document from its plan. Read the plan, `writing.md` and `language.md` in full. From `SKILL.md`, read only this section and the sections listed here: "Checks", "The Reverse Outline", "The Question Form", "The Closing Pass" and "Resolving a Standard Breach". Read no other file except through the mermaid-check skill. Write the draft to the path the brief gives.
 
 1. **Draft each section.** Write the introduction from the plan's `Opening` and `Governing thought`: the situation, then the complication, then the governing thought. Each section makes its point from its own items and nothing else, in the form the plan chose, at the plan's detail rule, and leaving out what `Excludes` names. Write each section to its delivery lines, roughly one paragraph for each line. Each paragraph opens on the claim the rest of the paragraph supports. Write to the tone of voice, the plan's document type and the plan's forms in `writing.md`. Where the items do not support a point, put a bracketed placeholder in the draft and add the point to the questions. Never invent a fact.
 2. **Draw each image.** Draw each image the plan describes as a Mermaid diagram, from the section's items and the image's stated purpose. Straight after drawing each diagram, check it with `hedy diagram check --json --stdin --label <name>`, and once the draft is written, check the draft with `hedy diagram check <draft path> --json`. Fix every line the check names before the next step, because a diagram that has not been checked is not finished. The mermaid-check skill holds the authoring rules for diagrams, and that skill is the one procedure you load beyond the files this brief names.
-3. **Check each paragraph.** Run the reverse outline on every paragraph, and explain and rewrite on every sentence a reader would have to reconstruct.
+3. **Check each paragraph.** Run the reverse outline on every paragraph.
 4. **Closing pass.** Run the closing-pass checklist on the whole document.
 5. **Read against the standard.** Read the whole draft once against the word, heading and punctuation rules in `writing.md` and every row in `language.md`, and reword each sentence that breaks one.
 6. **Return.** Return the draft's path, its word count and every open point in the question form. Ask the author nothing, because the session that started you puts the questions.
@@ -62,7 +64,7 @@ You draft one document from its plan. Read the plan, `writing.md` and `language.
 
 1. **Read.** Read the page, then propose a line-edit plan in the line-edit form from the page itself, adding no point the page lacks. Edit only after the author agrees the plan and the plan reads complete against `plan-template.md`. Read `writing.md` and `language.md`, then `line-editing.md`.
 2. **Find defects.** Run the tests in `line-editing.md` and the reverse outline on every paragraph and sentence. List each defect before you change anything.
-3. **Edit.** Change only paragraphs with a found defect, using the repair rules in `line-editing.md` and explain and rewrite. Improve how each point is said and change no claim. A sentence with no job that carries a claim goes to the author as a question. Stop when a pass finds nothing new. Edit the file in place and commit nothing, so the author reads the line edit as a diff.
+3. **Edit.** Change only paragraphs with a found defect, using the repair rules in `line-editing.md`. Improve how each point is said and change no claim. A sentence with no job that carries a claim goes to the author as a question. Stop when a pass finds nothing new. Edit the file in place and commit nothing, so the author reads the line edit as a diff.
 4. **Questions.** Put every question to the author in one batch, in the question form. Record each answer in the plan's Open Items, then replace the placeholder with the answer.
 5. **Closing pass and hand over.** Run the closing pass on the whole page, then read the whole page once against the word, heading and punctuation rules in `writing.md` and every row in `language.md`, and reword each sentence that breaks one. Write the hand-over report, which lists each addition and each removal with its reason.
 
@@ -74,16 +76,23 @@ You draft one document from its plan. Read the plan, `writing.md` and `language.
 
 ## The Reverse Outline
 
-State the paragraph's point in one sentence. Then name each sentence's job against that point: claim, mechanism, evidence, condition, consequence or join. A sentence with no job is a removal candidate. When drafting, remove the whole sentence. When line editing, remove a sentence with no job that carries no claim, and send a sentence with no job that carries a claim to the author as a question. Never rewrite the paragraph shorter, because a condensation makes you the author of wording the page never had. Sentence length on its own is never the defect.
+State the paragraph's point in one sentence. Then name each sentence's job against that point: claim, mechanism, evidence, condition, consequence or join. A sentence with no job is a removal candidate. When drafting, remove the whole sentence. When line editing, remove a sentence with no job that carries no claim, and send a sentence with no job that carries a claim to the author as a question. Never rewrite the paragraph shorter during the reverse outline, because a condensation makes you the author of wording the page never had. Explain and Rewrite is the one step that rewrites a whole paragraph. Sentence length on its own is never the defect.
 
 ## Explain and Rewrite
 
-Use this procedure on a sentence a reader would have to reconstruct, on a compression defect, and when the author asks for a rewrite. The procedure never changes a claim.
+Explain and Rewrite rewrites a document one paragraph at a time, from what each paragraph is trying to tell its reader. It runs on every first draft at the Rewrite stage of Writing a Document, without prompting the author. It also runs on any page or section whenever the author asks, as often as the author asks. A paragraph rewritten from its explained message reads better than one built from plan items, and explaining the message exposes claims that do not hold. It does not run on a page the author wrote unless the author asks, because a line edit keeps the author's wording.
 
-1. **Explain.** Write the sentence's meaning in plain words, as if the reader had asked what you meant. Mark every part of the explanation that the source does not establish, because an explanation is generated text and can add claims the source never made.
-2. **Compare.** List the claims the source holds: every quantity, condition, modal, exception and relation. A part of the explanation outside that list is dropped or goes to the author as a question. Nothing in the list may go.
-3. **Rewrite.** Write the candidate from the supported part of the explanation, in simple language and the house voice. Check each sentence against the sentence rules in `writing.md`, and explain and rewrite each sentence that still fails. Stop where a further explanation would need a guess, and put that part to the author.
-4. **Decide.** Keep the candidate only when the candidate keeps every claim and the reader gains. Otherwise keep the source, which is a normal outcome. A failed attempt never widens the edit to the paragraph or the page.
+Before you start, read the plan when one exists, the sources its items name, and any material the author points at. Then take each paragraph in order, including each table and each image's alt text:
+
+1. **Explain.** Write what the paragraph is trying to tell the reader, in plain words, as you would explain it to the author. Work from the paragraph and its section's point, not from the paragraph's wording.
+2. **Check the claims.** List the claims the paragraph makes: every quantity, condition, modal, exception and relation. Check each claim against its source. A claim that its source does not support is dropped, or goes to the author as a question with a bracketed placeholder. Never reword an unsupported claim into one that sounds supported.
+3. **Drop.** Remove each detail the reader does not need for the section's point, and record each removal with a one-line reason. Keep every claim that is the only item behind one of the plan's delivery lines.
+4. **Rewrite.** Write the paragraph from the explanation, to the tone, paragraph and sentence rules of `writing.md`. Begin where the previous paragraph left the reader. Do not add a claim that the explanation and its sources do not hold.
+5. **Read against the standard.** Read the rewrite against every row in `language.md` and the sentence rules in `writing.md`. An explanation written in conversational English carries figurative verbs and compressed phrases into the rewrite, such as `reaches` for has access to, so reword each one into the mechanism it stands for.
+
+When every paragraph is done, run the closing pass on the whole document, then `hedy prose check`, and count the words before and after.
+
+When the author asked for the rewrite, reply with each paragraph's explanation, the units dropped with their reasons, any question, and the word counts. At the Rewrite stage of Writing a Document, the hand-over report carries the units dropped and the word counts.
 
 ## The Question Form
 
@@ -125,6 +134,7 @@ authoring complete: <writing | line edit | short artefact>.
 Files: <path>: <words before> to <words after> words
 Renamed headings: <old> to <new>, or none
 Additions and removals: <each added or removed unit with its reason>, on a line edit
+Rewrite: <words before the rewrite> to <words after>, dropped: <each dropped unit with its reason>, after Explain and Rewrite
 Open questions: <each question still open>, or none
 Checks: plan read against the template <pass>, closing pass against writing.md and language.md <pass>, hedy prose check <passed | n banned, m examine, k pattern>
 Nothing committed.
