@@ -55,3 +55,7 @@ package-lock.json
 # Don't push Claude local settings
 settings.local.json
 /analysis/
+
+# Local checkout of the IPAFFS estate (~100 independent git repos plus local
+# scratch, .m2, .env files). Not part of this workspace - never track or manage.
+ipaffs/
