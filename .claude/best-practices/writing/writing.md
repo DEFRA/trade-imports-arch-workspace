@@ -104,7 +104,7 @@ The move: say what the thing is before what it does, and make the actor of each 
 
 ## Sentences
 
-**Actor and verb.** Make the actor the subject and the action the verb: "TIG validates the message", not "message validation takes place in TIG". Where the actor is unknown, irrelevant or whichever component happens to handle the request, use the passive so that the thing the reader is following stays in the subject, and invent no actor. Name the operation with a plain verb such as runs, creates, connects or sends a request to, never a slang verb. Unpack a stack of nouns into a clause that names the relation between them: "configuration that controls access between tenants", not "cross-tenant access control configuration".
+**Actor and verb.** Make the actor the subject and the action the verb: "TIG validates the message", not "message validation takes place in TIG". Where the actor is unknown, irrelevant or whichever component happens to handle the request, use the passive so that the thing the reader is following stays in the subject, and invent no actor. Name the operation with a plain verb such as runs, creates, connects or sends a request to, never a slang verb, and never a verb such as reaches that hides the interaction. Unpack a stack of nouns into a clause that names the relation between them: "configuration that controls access between tenants", not "cross-tenant access control configuration".
 
 **Known before new.** Begin each sentence with what the previous sentence left the reader holding, then advance the point. 
 
