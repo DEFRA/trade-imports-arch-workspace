@@ -12,7 +12,7 @@ A plan records what a document says, and the authoring skill writes only from th
 - An item is a list item ending on `[delivers: D<n>] [source: <reference, with version or date>]`.
 - An open item is `- Open: <point>`, followed by an indented `Answer: <answer>` or `Answer: [pending]`.
 - `Detail` names both rungs and the test a detail passes to descend.
-- In `Image` and `Excludes`, `none` counts as a value.
+- In `Image`, `Excludes`, `Background` and `Owned text`, `none` counts as a value.
 - `Words` is the section's word allotment, or a slide's word count.
 - A full plan is complete when every field holds a value, every section has `Point`, `Delivers`, `Form`, `Image`, `Words` and `Answers`, every delivery line has at least one item, and some section's `Answers` names every question.
 - A line-edit plan is complete when every field holds a value, every section has `Point` and `Answers`, and some section's `Answers` names every question. Delivery lines, items, images and lengths belong to the full form only.
@@ -30,6 +30,8 @@ Opening: <the situation the reader accepts, then the complication that raises th
 Governing thought: <the one claim the sections support>
 Detail: <the highest rung, the lowest rung, and the test a detail passes to descend>
 Excludes: <what the document leaves out, or none>
+Background: <the files the reader already knows, which the cold reader reads first, or none>
+Owned text: <the sentences the author owns word for word, which no rewrite changes, or none>
 
 ## Questions
 - Q1: <the question a section's point raises in the reader>
@@ -97,6 +99,8 @@ Opening: The broker delivers every event at least once. A redelivered event repe
 Governing thought: The consumer records each event ID in the same transaction as the event's result, so a redelivered event is acknowledged without repeating the work.
 Detail: The highest rung is each section's property. The lowest rung is one order event delivered twice, with names as the code writes them. A setting appears only where changing the setting breaks the property.
 Excludes: The broker's configuration beyond the redelivery timeout. The business rules that apply an order.
+Background: docs/messaging/README.md, which describes the broker and the event envelope for every consumer.
+Owned text: The governing thought, word for word.
 
 ## Questions
 - Q1: When does the broker deliver one event twice?

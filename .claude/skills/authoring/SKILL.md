@@ -1,10 +1,10 @@
 ---
 name: authoring
-description: 'Plan a new technical page or slide deck with the author from the material the author points at, hand the drafting to a fresh agent that writes only from the agreed plan, then rewrite every paragraph of the draft from what the paragraph is trying to say (explain and rewrite); run explain and rewrite again on any page on request; line edit an existing page against a line-edit plan; or write a short artefact (a pull request body, a ticket or a commit message), all to the house writing standard. Puts every open point to the author as a question in one batch, and hands over the word counts and open questions. Triggers: "/authoring", "plan a page", "plan a deck", "help me plan this document", "write this page from the plan", "draft the document from my plan", "explain and rewrite this", "rewrite this section", "rewrite every paragraph", "line edit this page", "write the pull request body", "write the ticket", "write the commit message". NOT for choosing the material, synthesising analysis, review findings or scores, creating the pull request, commit or Jira issue itself (pr, commit, jira), or Mermaid syntax (mermaid-check). Distinct from /init, which scaffolds CLAUDE.md.'
+description: 'Plan a new technical page or slide deck with the author from the material the author points at, hand the drafting to a fresh agent that writes only from the agreed plan, then rewrite every paragraph of the draft from what the paragraph is trying to say, with one cold reader judging each rewrite and a report of each paragraph altered and each paragraph the reader found confusing (explain and rewrite); run explain and rewrite again on any page or selected paragraphs on request; line edit an existing page against a line-edit plan; or write a short artefact (a pull request body, a ticket or a commit message), all to the house writing standard. Puts every open point to the author as a question in one batch, and hands over the word counts and open questions. Triggers: "/authoring", "plan a page", "plan a deck", "help me plan this document", "write this page from the plan", "draft the document from my plan", "explain and rewrite this", "explain and rewrite these paragraphs", "cold read this page", "rewrite this section", "rewrite every paragraph", "line edit this page", "write the pull request body", "write the ticket", "write the commit message". NOT for choosing the material, synthesising analysis, review findings or scores, creating the pull request, commit or Jira issue itself (pr, commit, jira), or Mermaid syntax (mermaid-check). Distinct from /init, which scaffolds CLAUDE.md.'
 ---
 
 # Authoring
-authoring plans a new page or slide deck with the author, hands the drafting to a fresh agent that writes from the agreed plan, rewrites every paragraph of the draft from what the paragraph is trying to say, line edits a page that has a plan, and writes short artefacts, applying the team's standard the same way every time. The plan is the only source of content for drafting. A point the plan does not support goes to the author as a question and is never filled by you or the drafting agent. authoring does not choose the material or synthesise analysis: the author owns every judgement about content. The rewrite checks that each claim it keeps says what the claim's source says, and sends any other claim to the author.
+authoring plans a new page or slide deck with the author, hands the drafting to a fresh agent that writes from the agreed plan, rewrites every paragraph of the draft from what the paragraph is trying to say with a cold reader judging each rewrite, line edits a page that has a plan, and writes short artefacts, applying the team's standard the same way every time. The plan is the only source of content for drafting. A point the plan does not support goes to the author as a question and is never filled by you or the drafting agent. authoring does not choose the material or synthesise analysis: the author owns every judgement about content. The rewrite checks that each claim it keeps says what the claim's source says, and reports any other claim to the author as a question.
 
 **Bash call hygiene:** one command per Bash call, and paths relative to the workspace root, such as `.claude/tools/...`. Full rules: [agent-skills.md](../../best-practices/skills/agent-skills.md).
 
@@ -14,7 +14,7 @@ authoring plans a new page or slide deck with the author, hands the drafting to 
 | --- | --- |
 | A new page or slide deck with no agreed plan | Planning a Document, then Writing a Document |
 | A new document with a full plan the author agrees | Writing a Document |
-| A draft or page the author asks to have explained and rewritten | Explain and Rewrite |
+| A draft, a page or selected paragraphs the author asks to have explained and rewritten | Explain and Rewrite |
 | An existing page whose wording needs improving | Line Editing a Document |
 | A pull request body, a ticket or a commit message | Writing a Short Artefact |
 
@@ -25,7 +25,8 @@ An existing page that needs sections added, removed or reordered needs a structu
 - Always read [writing.md](../../best-practices/writing/writing.md) in full before writing a word.
 - Always read [language.md](references/language.md) with `writing.md`: the words, phrases and patterns ruled out, each with its repair.
 - Read [planning.md](references/planning.md) when planning a page or deck, before reading the material.
-- Always read the plan before drafting or editing: its form, reader, purpose, document type, opening, governing thought, detail rule, exclusions, questions, sections with their delivery lines, and open items.
+- Always read the plan before drafting or editing: its form, reader, purpose, document type, opening, governing thought, detail rule, exclusions, background files, owned text, questions, sections with their delivery lines, and open items.
+- Read [explain-and-rewrite.md](references/explain-and-rewrite.md) before running Explain and Rewrite. It names the two briefs it uses, [writer-brief.md](assets/writer-brief.md) and [reader-brief.md](assets/reader-brief.md).
 - Read [line-editing.md](references/line-editing.md) only when line editing, after reading the page and its plan.
 - Read [plan-template.md](assets/plan-template.md) when a plan is written or proposed, and when checking a plan.
 
@@ -46,8 +47,8 @@ Follow [planning.md](references/planning.md). The planning conversation reads th
 1. **Start.** Read the plan against `plan-template.md`, and draft only from a complete plan, as the template's completeness rules define. On any missing part, stop.
 2. **Hand the drafting to a fresh agent.** Start the drafting agent with the Agent tool and give the agent a name with the tool's `name` parameter, so that stage 3 can send the author's answers to that agent. The brief gives five paths: the plan, `writing.md`, `language.md`, this `SKILL.md` and the path for the draft. The brief tells the agent to read the plan, `writing.md` and `language.md` in full, to read only "The Drafting Brief" and the sections that brief names from `SKILL.md`, and to read no other file except through the mermaid-check skill. The brief carries no material, no summary of the planning conversation and no fact of your own, because drafting writes only from the plan.
 3. **Questions.** The agent returns the draft with its open points. Put every open point to the author in one batch, in the question form, and record each answer in the plan's Open Items. Send the answers to the named agent with SendMessage, so the agent replaces each placeholder from the plan and runs the closing pass again. An answer that changes a section's point reopens the plan: return to Planning a Document, then start a fresh drafting agent from the changed plan.
-4. **Rewrite.** Once the draft has no placeholder left, run Explain and Rewrite on the whole draft yourself, without prompting the author. This stage is mandatory, because a draft written from plan items reads as items joined into sentences. You run it, not the drafting agent, because you hold the sources the plan's items name.
-5. **Hand over.** Write the hand-over report from the word counts before and after the rewrite, the units the rewrite dropped, and any open point.
+4. **Rewrite.** Once the draft has no placeholder left, run Explain and Rewrite on the whole draft, without prompting the author. This stage is compulsory, because a draft written from plan items reads as items joined into sentences. You run it, not the drafting agent, because you hold the plan and its sources, and you start the writers and the cold reader.
+5. **Hand over.** Write the hand-over report from the word counts before and after the rewrite, the Explain and Rewrite report, and any open point.
 
 ## The Drafting Brief
 
@@ -80,19 +81,17 @@ State the paragraph's point in one sentence. Then name each sentence's job again
 
 ## Explain and Rewrite
 
-Explain and Rewrite rewrites a document one paragraph at a time, from what each paragraph is trying to tell its reader. It runs on every first draft at the Rewrite stage of Writing a Document, without prompting the author. It also runs on any page or section whenever the author asks, as often as the author asks. A paragraph rewritten from its explained message reads better than one built from plan items, and explaining the message exposes claims that do not hold. It does not run on a page the author wrote unless the author asks, because a line edit keeps the author's wording.
+Explain and Rewrite rewrites a document one paragraph at a time, from what each paragraph is trying to tell its reader, and one cold reader judges each rewrite against the original. It runs once on every page and slide deck draft at the Rewrite stage of Writing a Document, without prompting the author. It also runs on a whole page or on selected paragraphs whenever the author asks. A paragraph rewritten from its explained message reads better than one built from plan items, and explaining the message exposes claims that do not hold. The reader tests each rewrite, because a writer cannot judge whether a reader follows the writer's own prose. It does not run as part of a line edit or on a short artefact, because a line edit keeps the author's wording.
 
-Before you start, read the plan when one exists, the sources its items name, and any material the author points at. Then take each paragraph in order, including each table and each image's alt text:
+Follow [explain-and-rewrite.md](references/explain-and-rewrite.md), which holds the five steps:
 
-1. **Explain.** Write what the paragraph is trying to tell the reader, in plain words, as you would explain it to the author. Work from the paragraph and its section's point, not from the paragraph's wording.
-2. **Check the claims.** List the claims the paragraph makes: every quantity, condition, modal, exception and relation. Check each claim against its source. A claim that its source does not support is dropped, or goes to the author as a question with a bracketed placeholder. Never reword an unsupported claim into one that sounds supported.
-3. **Drop.** Remove each detail the reader does not need for the section's point, and record each removal with a one-line reason. Keep every claim that is the only item behind one of the plan's delivery lines.
-4. **Rewrite.** Write the paragraph from the explanation, to the tone, paragraph and sentence rules of `writing.md`. Begin where the previous paragraph left the reader. Do not add a claim that the explanation and its sources do not hold.
-5. **Read against the standard.** Read the rewrite against every row in `language.md` and the sentence rules in `writing.md`. An explanation written in conversational English carries figurative verbs and compressed phrases into the rewrite, such as `reaches` for has access to, so reword each one into the mechanism it stands for.
+1. **Units and fact list.** You split the page into units and give each fact one home.
+2. **Rewrite.** Writers explain each unit and rewrite it with the same claims, on the model the reader does not use.
+3. **Cold reader.** One reader judges each changed unit against its original, and gives three reasons for every sentence or term it could not follow.
+4. **Decide and apply.** A rewrite goes in when the reader picks it and does not call the pair close, or when it fixes a named defect.
+5. **Report.** One report names each paragraph altered and why, each paragraph kept, each paragraph the reader found confusing, and each fact, quantity or scope a rewrite changed, for the author to check.
 
-When every paragraph is done, run the closing pass on the whole document, then `hedy prose check`, and count the words before and after.
-
-When the author asked for the rewrite, reply with each paragraph's explanation, the units dropped with their reasons, any question, and the word counts. At the Rewrite stage of Writing a Document, the hand-over report carries the units dropped and the word counts.
+The run asks the author nothing and ends with the report. A paragraph the reader found confusing stays in the report. The author decides whether to run Explain and Rewrite again on that paragraph or to change the plan.
 
 ## The Question Form
 
@@ -129,12 +128,12 @@ When reading finds a word, heading, punctuation mark or pattern that `writing.md
 Count the words of each file before your first edit, or zero for a new file, and again at the end. `wc -w` gives both counts.
 
 ```
-authoring complete: <writing | line edit | short artefact>.
+authoring complete: <writing | explain and rewrite | line edit | short artefact>.
 
 Files: <path>: <words before> to <words after> words
 Renamed headings: <old> to <new>, or none
 Additions and removals: <each added or removed unit with its reason>, on a line edit
-Rewrite: <words before the rewrite> to <words after>, dropped: <each dropped unit with its reason>, after Explain and Rewrite
+Explain and Rewrite: <words before> to <words after>, <n> pairs judged, <n> altered, <n> kept, <n> confusing, <n> facts to check, report: <path to report.md>
 Open questions: <each question still open>, or none
 Checks: plan read against the template <pass>, closing pass against writing.md and language.md <pass>, hedy prose check <passed | n banned, m examine, k pattern>
 Nothing committed.
