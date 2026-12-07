@@ -1,10 +1,10 @@
 # Language
 
-This file lists the words, phrases and patterns that technical text in this workspace does not use, each with its repair. The authoring skill reads this file with `writing.md` before drafting, editing or writing a short artefact, and applies every row in the closing pass. `hedy prose check` reads these rows and reports each listed form it finds in a draft, and five patterns that need no reading: an em dash, a spaced en dash, a curly quote, `N/A` and a sentence that ends on `it`. The reading applies every other rule.
+This file lists the words, phrases and patterns that technical text in this workspace does not use, each with its repair. The authoring skill reads this file with `writing.md` before drafting, editing or writing a short artefact. The skill applies every row in the closing pass. `hedy prose check` reads these rows and reports each listed form it finds in a draft. The check also finds six patterns without a reader: an em dash, a spaced en dash, a curly quote, `N/A`, a sentence that ends on `it` and an action verb followed by `no` and a noun. The reading applies every other rule.
 
 The rows apply to every document, pull request body, ticket and commit message. Fenced code, inline code, blockquotes, URLs and front matter are exempt. The `you` row applies to documents for people and not to instructions written for an AI agent, such as a `SKILL.md`, `CLAUDE.md` or `AGENTS.md`, because an instruction may address the agent directly.
 
-To add a row, put each form in backticks in the Term cell and write the repair as the words to use instead or the fact to state. A trailing `*` stands for any ending, so `utilis*` covers every form. Two phrases in a Term cell change how the check applies a row: "documents for people only" limits the row to documents for people, and "in lower case" makes the row match lower case only. A rule about the pattern of a sentence, a heading or a punctuation mark is not a word, and belongs under "Patterns".
+To add a row, put each form in backticks in the Term cell and write the repair as the words to use instead or the fact to state. A trailing `*` stands for any ending, so `utilis*` covers every form. Two phrases in a Term cell change how the check applies a row. The phrase "documents for people only" limits the row to documents for people. The phrase "in lower case" makes the row match lower case only. A rule about the pattern of a sentence, a heading or a punctuation mark is not a word, and belongs under "Patterns".
 
 ## Banned Words and Phrases
 
@@ -30,8 +30,9 @@ Replace every use. There is no literal sense to keep.
 | `cuts a tag`, `cuts a release`, `cut a release`, `wires up`, `wired up`, `plumbs in`, `plumbed in`, `bolts on`, `bolted on`, `hooks into`, `hooked into`, `tears down`, `torn down`, `tear down`, `navigate to`, `reboot*` | name the operation: creates a tag, publishes a release, connects, configures, subscribes to, deletes, go to, restart |
 | `whitelist*`, `blacklist*`, `slave`, `slaves`, `dummy`, `grandfathered`, `man-hours`, `man hours`, `chairman`, `crazy`, `insane`, `blind spot*` | allow list, block list, replica or worker, placeholder, legacy or exempt, work-hours, chair, unreasonable, gap |
 | `defense`, `offense`, `pretense`, `fill out`, `check a box`, `check the box`, `on the weekend`, `different than`, `gotten`, `cell phone`, `zip code`, `parking lot`, `elevator`, `vacation`, `math`, `cybersecurity`, `percent`, `specialty` | British usage: defence, offence, fill in, tick a box, at the weekend, different from, got, mobile phone, postcode, car park, lift, holiday, maths, cyber security, per cent, speciality |
-| `for the benefit of`, `has nothing to ask`, `have nothing to ask`, `falls away`, `fall away`, `on the merits`, `goes and fetches`, `go and fetch` | essay idiom: that only X would use, needs no further input from, no longer applies, for the reasons given, fetches |
+| `for the benefit of`, `has nothing to ask`, `have nothing to ask`, `falls away`, `fall away`, `on the merits`, `goes and fetches`, `go and fetch` | essay idiom: that only X would use, does not need further input from, no longer applies, for the reasons given, fetches |
 | `names no`, `name no`, `naming no`, `named no` | state what is absent and where: "a relationship with no organisation", "the organisation identifier is empty" |
+| `need no`, `needs no`, `needed no`, `needing no` | does not need: "internal calls do not need an Azure application registration" |
 | `portal` in lower case as a generic noun | website or service. A proper noun such as "CDP Portal" and a URL pass unchanged |
 
 ## Words to Examine
@@ -75,7 +76,7 @@ These words are used often in the estate, or in a literal sense that reading alo
 
 ## Patterns
 
-Each pattern is recognised by reading, and the repair is the whole fix.
+Each pattern is recognised by reading. The repair is the whole fix.
 
 | Pattern | Repair |
 | --- | --- |
@@ -102,7 +103,7 @@ Each pattern is recognised by reading, and the repair is the whole fix.
 | --- | --- | --- | --- |
 | Network access | "a store that only the session service can reach" | which component connects, and the control that allows the connection: a network rule, a private endpoint or an allow list | "access to the store is restricted to the session service"; "the routes INS intends to expose are reachable from the internet"; "the session service connects to IDM through the outbound proxy" |
 | Request routing | "the browser reaches the proxy" | which component forwards the request, and what the request carries | "the browser sends every request to the proxy"; "the proxy forwards the request to the journey frontend" |
-| Data or message flow | "RoW CHEDs reach BTMS via the TIG change feed" | which system sends, which receives, push or pull, and the mechanism | "TIG publishes each RoW CHED to the change feed, and BTMS polls the feed" |
+| Data or message flow | "RoW CHEDs reach BTMS via the TIG change feed" | which system sends, which receives, push or pull, and the mechanism | "TIG publishes each RoW CHED to the change feed. BTMS polls the feed." |
 | Change propagation | "a change at IDM reaches the session" | the mechanism that applies the change, and when | "a change at IDM takes effect in the session at the next refresh" |
 | Scope of an action | "sign-out reaches the browser's cookies" | which items the action changes, and how | "sign-out clears the browser's cookies"; heading "Scope of Sign-Out" |
 | Token or cookie delivery | "a cookie in a response that reaches the browser afterwards" | which request or response carries the value | "a cookie in a response that the browser receives afterwards" |

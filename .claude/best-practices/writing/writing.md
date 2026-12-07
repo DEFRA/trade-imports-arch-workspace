@@ -10,17 +10,17 @@ Technical text exists so that someone can act on it: run a command, make a decis
 
 **Claims.** State the facts about the thing: why it exists, how it works, what follows from it, and what follows from that. Then let the reader judge.
 
-**Judgement words.** Where a draft calls something safe, or calls a change simple when the change is not, remove the word and state the fact instead, such as the number of steps or the cost. `easy` and `cheap` are banned, and `language.md` gives their repairs. Remove a ranking the text does not support, such as `a nuisance` or `more serious`. Remove an adverb that adds attitude rather than meaning, such as `still`, `merely` or `even`. Keep `only` before a noun, because there it restricts the claim. Replace a slogan, a contrast written for effect or a list of three written for rhythm with a plain statement of how the thing works.
+**Judgement words.** Where a draft calls something safe, or calls a change simple when the change is not, remove the word and state the fact instead, such as the number of steps or the cost. `easy` and `cheap` are banned. `language.md` gives their repairs. Remove a ranking the text does not support, such as `a nuisance` or `more serious`. Remove an adverb that adds attitude rather than meaning, such as `still`, `merely` or `even`. Keep `only` before a noun, because there it restricts the claim. Replace a slogan, a contrast written for effect or a list of three written for rhythm with a plain statement of how the thing works.
 
-**Attribution.** State another team's position as a fact, then name the document, version and date that record the position. Where the only source is a conversation, say so and give the date, or leave a placeholder in square brackets for the author to fill. Never write reported speech such as `X confirmed`. Label the author's own judgement as a judgement: "The architecture team's position is".
+**Attribution.** State another team's position as a fact, then name the document, version and date that record the position. Where the only source is a conversation, say so and give the date. Where the source is unknown, leave a placeholder in square brackets for the author to fill. Never write reported speech such as `X confirmed`. Label the author's own judgement as a judgement: "The architecture team's position is".
 
 **Absolutes and time.** Where a draft uses an absolute such as `secure`, `always`, `never` or `fastest`, state the property and the limit at which it stops holding. Replace a word tied to the time of writing, such as `currently`, `now`, `new`, `soon` or `latest`, with the version or the date, which still hold when the page is read a year later.
 
 **Standard patterns.** Where a passage follows a published pattern, open with plain framing such as "The following is the standard authorisation code flow", and then describe only the part that is specific to the system. Do not scatter section numbers of standards through the text.
 
-**Worst case.** State the worst case, not the typical case. Write each assumption with what follows if the assumption is false, and put both before the mechanism that depends on the assumption. Where a correct statement invites a likely false inference, state what does not happen.
+**Worst case.** State the worst case, not the typical case. Write each assumption with what follows if the assumption is false. Put both before the mechanism that depends on the assumption. Where a correct statement invites a likely false inference, state what does not happen.
 
-**Actors and readers.** Software runs and people decide. Never write that a service, pipeline or repository chooses, wants, asks or waits for anything. Where one name means both a team and a service, write "the TDS team" when people act and "the TDS service" when software acts. In a document for people, name the actor or the reader's role, and never address the reader as `you`. Write a how-to step in the imperative: "Run the migration". Instructions written for an AI agent may address the agent as `you`.
+**Actors and readers.** Software runs. People decide. Never write that a service, pipeline or repository chooses, wants, asks or waits for anything. Where one name means both a team and a service, write "the TDS team" when people act and "the TDS service" when software acts. In a document for people, never address the reader as `you`. Name the actor or the reader's role instead. Write a how-to step in the imperative: "Run the migration". Instructions written for an AI agent may address the agent as `you`.
 
 ### Before and After: Tone of Voice
 
@@ -58,7 +58,7 @@ The move: give the absolute its limit, and write the worst case beside the typic
 
 **One job.** Give each paragraph one job, which may take several related ideas to do. When a paragraph passes about five sentences, check whether it has taken on a second job. Where the reader needs to tell two jobs apart, break the paragraph at the point where the second job starts. Leave a long paragraph that does one job long.
 
-**The claim first.** Open the paragraph with the claim the rest of it supports, and use the later sentences for the mechanism, the evidence or the conditions. The same holds at every level. The governing thought, the one claim the whole document supports, opens the document and the sections support that thought. Each section's point, the one sentence the section establishes, opens the section and its paragraphs support that. A reader who stops at any level then holds a true picture with less detail.
+**The claim first.** Open the paragraph with the claim the rest of it supports, and use the later sentences for the mechanism, the evidence or the conditions. The same holds at every level. The governing thought, the one claim the whole document supports, opens the document. The sections support that thought. Each section's point, the one sentence the section establishes, opens the section. The section's paragraphs support that point. A reader who stops at any level then holds a true picture with less detail.
 
 **Order.** In a paragraph that explains, move from the claim to the mechanism to the consequence, where the material supports that order. In a reference entry or a procedural step, keep the order the subject itself has.
 
@@ -68,7 +68,7 @@ The move: give the absolute its limit, and write the worst case beside the typic
 
 **One home.** Give each rule or fact one home in the document, and do not restate it where an instance of it occurs. A one-line fact may be repeated where a sentence needs the fact.
 
-**Finished.** A paragraph is finished when a series of simple, direct sentences conveys its point, so that adding a sentence would not improve the point and removing one would lose useful meaning. Make the language simple, never the content: every claim keeps its precision.
+**Finished.** A paragraph is finished when a series of simple, direct sentences conveys its point, so that adding a sentence would not improve the point and removing one would lose useful meaning. Make the language simple, never the content. Every claim keeps its precision.
 
 ### Before and After: Paragraphs
 
@@ -110,7 +110,7 @@ The move: say what the thing is before what it does, and make the actor of each 
 
 **Condition first.** Put a condition before the action or information it governs, so that a reader the condition excludes can stop reading. Treat `if`, `only if`, `unless` and `after` as different words, because each sets a different condition.
 
-**One claim.** Give each sentence one claim. When a sentence passes 25 words, check whether a colleague could restate it after one reading, and leave a longer sentence that passes the check as written. Vary sentence length and openings, so the prose does not read as mechanical. Keep the same subject while the text describes one mechanism, and change the subject when the topic changes. Name cause, sequence and dependency with the words that carry them, such as `because`, `when`, `so` and `therefore`.
+**One claim.** Give each sentence one claim. Put a second claim in a sentence of its own. A sentence holds two claims when two main clauses, each with its own subject and verb, are joined by `and`, `but`, `or`, `while`, `whereas`, a semicolon or a colon. Split that sentence in two, in the order the reader needs the claims. A clause that gives the claim's cause, condition or purpose stays in the claim's sentence, such as a clause opened by `because`, `when`, `if` or `so that`. A list of items under one verb also stays. When a sentence passes 25 words, check whether a colleague could restate it after one reading. Leave a longer sentence that passes the check as written. Vary sentence length and openings, so the prose does not read as mechanical. Keep the same subject while the text describes one mechanism, and change the subject when the topic changes. Name cause, sequence and dependency with the words that carry them, such as `because`, `when`, `so` and `therefore`.
 
 **Write it forward.** Write each sentence as it would be said to a colleague who asked what was meant. Put the relation between two things in the verb, as in "A replaces B" or "A causes B", and not in a chain of prepositions and participles such as "the replacement of B by means of A". Use at most one relative clause in a sentence, and never put one inside another. Where the reader has a word for a thing, use the reader's word. Prefer a possessive, "the journey's catalogue", to an `of` phrase, "the catalogue of a journey".
 
@@ -132,7 +132,7 @@ Use `shall` only in a standard or contract that defines the word. To forbid, wri
 
 **Tense.** Describe behaviour in the present tense: "the service returns 404". Describe an option that is not built in the conditional: "the cookie design would hold the roles". Keep `will` for a commitment or a future event: "the team will migrate in March".
 
-**Terms.** Introduce an unfamiliar term before the text relies on the term. Expand an abbreviation on first use, unless the named reader knows the abbreviation. Leave a registered workspace name unexpanded, and never invent an expansion. Give one thing one name throughout a document and the documents that go with it: a "consignment" in the first paragraph is not a "shipment" in the third. Keep internal labels such as "Path A" and working codes such as "A-01" out of prose the reader sees, and state the assumption or option in words where the text needs one. Write "for example", "that is" and "and so on" in place of `e.g.`, `i.e.` and `etc.` Spell in British English, and keep the spelling of code and product names in code font. Use no negative contraction anywhere, and no contraction at all in a formal document. Write a range with "to".
+**Terms.** Introduce an unfamiliar term before the text relies on the term. Expand an abbreviation on first use, unless the named reader knows the abbreviation. Leave a registered workspace name unexpanded, and never invent an expansion. Give one thing one name throughout a document and its related documents. For example, a "consignment" in the first paragraph is not a "shipment" in the third. Keep internal labels such as "Path A" and working codes such as "A-01" out of prose the reader sees, and state the assumption or option in words where the text needs one. Write "for example", "that is" and "and so on" in place of `e.g.`, `i.e.` and `etc.` Spell in British English. Keep the spelling of code and product names in code font. Use no negative contraction anywhere, and no contraction at all in a formal document. Write a range with "to".
 
 **Capitals, numbers and dates.** Write text in sentence case, except proper nouns and headings. Write one as a word and 2 upwards as numerals, with a comma above 999 and percentages as `50%`. Write dates as `4 June 2017`. Use the 24-hour clock in technical content (`14:30 UTC`) and the 12-hour form in content for users (`2:30pm`). Use inclusive terms, such as "disabled people", and the singular "they" where gender is unknown.
 
@@ -180,7 +180,7 @@ The move: put the condition first, name the relation between steps, and vary sen
 
 ## Document Types
 
-Choose the document type from the reader's job, and give each self-contained section one job.
+Choose the document type from the reader's job. Give each self-contained section one job.
 
 | Type | Reader's Job | Person, Mode and Tense | Structure |
 | --- | --- | --- | --- |
@@ -189,9 +189,9 @@ Choose the document type from the reader's job, and give each self-contained sec
 | An explanation | understand how or why | third person, discursive, present tense for behaviour and the conditional for options not built | connected prose under concrete headings, comparing alternatives and trade-offs |
 | A decision record | learn what was decided, why, and with which consequences | third person, declarative, present tense for context and requirements, past tense for the decision taken, `will` only for a commitment | the repository's established headings, with status, context, decision and consequences |
 
-Keep material that serves a different reader job out of the main flow: an explanation moves its runnable steps into a how-to.
+Keep material that serves a different reader job out of the main flow. For example, an explanation moves its runnable steps into a how-to.
 
-**Decision records.** In a decision record, state the requirements the decision meets and the decision itself, not the design that follows from the decision. Put a data model or a backend mechanism in the design document. A decision record describes one point in time: write a new record to supersede an old one, and record the lifecycle in the status line.
+**Decision records.** In a decision record, state the requirements the decision meets and the decision itself, not the design that follows from the decision. Put a data model or a backend mechanism in the design document. A decision record describes one point in time. Write a new record to supersede an old one, and record the lifecycle in the status line.
 
 **Snapshots.** Write every other document as a snapshot of current understanding, not as a changelog. When a decision or correction arrives, rewrite the affected passage as if the document had held that knowledge from the start. Put no dated annotation such as `**Update (May 2026):**` in a document, and no revision narrative, corrective addendum, version history, note to a co-author or status column. Commit messages, pull request bodies, changelogs and release notes are the places that record change.
 
@@ -242,7 +242,7 @@ The move: rewrite the passage as the current design and let version control hold
 
 ## Forms
 
-**Choosing a form.** Prose is the default. Use another form only when it gives this reader something prose does not, and be able to say what that is.
+**Choosing a form.** Prose is the default. Use another form only when it gives this reader something prose does not. Be able to name what the other form gives the reader.
 
 | Form             | Use                                                                                 |
 |------------------|-------------------------------------------------------------------------------------|
@@ -256,13 +256,13 @@ The move: rewrite the passage as the current design and let version control hold
 
 **Prose beside a table or diagram.** Use the prose beside a table or diagram for what the reader cannot read off it: consequences, limits and open questions. Never restate rows or arrows in the prose. Draw a diagram only from actors, steps and conditions the text states. Write diagram notes as numbered points, one line each, in the markdown under the image, never as a block of notes inside the image.
 
-**Headings and labels.** Name a heading's topic as a concrete noun phrase in title case, such as "Session Assertion Checks", never as a generic word such as "Overview". Make the heading the shortest plain noun label for the topic, such as "Consumer Contract", "INS Domain Boundaries" or "Limitations", with no article, no -ing form and no qualifier such as "Known". Never write a heading as a question or a half-question that opens on what, how, which, when, where, why, who or whether. This standard calls that form FAQ voice. The same rules bind table headers, captions, bold lead-ins and list items that introduce content. Never open a sentence in FAQ voice either, though a question embedded as the object of a verb stays: "INS checks which organisation is active". End a table header on a noun, such as "Source", never on a preposition. Prefer a bold lead-in to a deeper heading level, and keep the structure in proportion to the page. Open a page on a sentence that states its point, never on one that announces the material.
+**Headings and labels.** Name a heading's topic as a concrete noun phrase in title case, such as "Session Assertion Checks", never as a generic word such as "Overview". Make the heading the shortest plain noun label for the topic, such as "Consumer Contract", "INS Domain Boundaries" or "Limitations", with no article, no -ing form and no qualifier such as "Known". Never write a heading as a question or a half-question that opens on what, how, which, when, where, why, who or whether. This standard calls that form FAQ voice. The same rules bind table headers, captions, bold lead-ins and list items that introduce content. Never open a sentence in FAQ voice either, though a question embedded as the object of a verb stays: "INS checks which organisation is active". End a table header on a noun, such as "Source", never on a preposition. Prefer a bold lead-in to a deeper heading level. Keep the structure in proportion to the page. Open a page on a sentence that states its point, never on one that announces the material.
 
-**Links.** Link a statement to the page that holds its evidence, such as the IDM behaviour a design choice depends on, so a reader can check the claim and read further. Link the requirements or the decision record a page answers to. A page that holds related content is no reason for a link. Link each page once, at the first statement that needs it, and link the page, not a heading on it, because a renamed heading breaks the link. Leave out a pointer sentence such as "as the session page sets out", and restate the one-line fact where the sentence needs the fact. Check that every link resolves. Never cite a gitignored file or evidence that exists only on one machine, and state the supporting fact in the text instead.
+**Links.** Link a statement to the page that holds its evidence, such as the IDM behaviour a design choice depends on, so a reader can check the claim and read further. Link the requirements or the decision record a page answers to. A page that holds related content is no reason for a link. Link each page once, at the first statement that needs the page. Link the page, not a heading on it, because a renamed heading breaks the link. Leave out a pointer sentence such as "as the session page sets out". Where the text needs the fact, state the one-line fact in its place. Check that every link resolves. Never cite a gitignored file or evidence that exists only on one machine, and state the supporting fact in the text instead.
 
 **Code.** Put property names, code values, filenames, paths, types, commands, HTTP status codes and schema keywords in code font, and a word discussed as an example too. Put JSON with `//` comments in an unlabelled fence, and pure JSON in a `json` fence. Where a schema definition and an instance property both matter, name both: `gbnAgTradeProduct` `$def` (property: `specifiedTradeProduct[]`).
 
-**Line layout and punctuation.** Write one line per paragraph in every file, and hard wrap at 72 columns only in a commit message body. Use straight quotes. Where a draft breaks a sentence with an em dash, a spaced en dash or a spaced hyphen, use a full stop, a comma or a colon instead. Use no semicolon in body text, and use a colon to introduce a list. Write "not applicable", "no data" or "not used" in place of `N/A`.
+**Line layout and punctuation.** Write one line per paragraph in every file except a commit message body. Hard wrap a commit message body at 72 columns. Use straight quotes. Where a draft breaks a sentence with an em dash, a spaced en dash or a spaced hyphen, use a full stop, a comma or a colon instead. Use no semicolon in body text. Use a colon to introduce a list. Write "not applicable", "no data" or "not used" in place of `N/A`.
 
 ### Before and After: Forms
 
