@@ -83,7 +83,11 @@ The author agrees the skeleton before you select any material. Then select the m
 
 ## Agreement and the Written Plan
 
-After every delivery line has its material or an open item, write the plan in the full form of plan-template.md, as `plan.md` beside the material, unless the author names another path. Write every field in plain sentences, one claim each, because plan wording flows straight into the page, and a badly joined field becomes an unreadable sentence. Each item names its delivery line and ends on its source with the version or date. Where a source is not agreed, the item records the status in words, such as "stated as proposed". Check the plan with `hedy plan check`, or against the completeness rules in plan-template.md until that command exists, and report each failure to the author. The checked plan then goes to the drafting stage in `SKILL.md`.
+After every delivery line has its material or an open item, write the plan in the full form of plan-template.md, as `plan.md` beside the material, unless the author names another path. Write every field in plain sentences, one claim each, because plan wording flows straight into the page, and a badly joined field becomes an unreadable sentence. Each item names its delivery line and ends on its source with the version or date. Where a source is not agreed, the item records the status in words, such as "stated as proposed".
+
+Agree two more fields with the author, because the Explain and Rewrite run needs them. `Background` names the files the page's real reader already knows, such as a foundations page for a set of design pages. The cold reader reads those files before judging the rewrites, in place of a glossary. Leave out any file that defines the page's own terms, because a reader given those definitions cannot find a term that the page uses before the page defines the term. `Owned text` names the sentences the author wrote or settled word for word, which no rewrite changes.
+
+Check the plan with `hedy plan check`, or against the completeness rules in plan-template.md until that command exists, and report each failure to the author. The checked plan then goes to the drafting stage in `SKILL.md`.
 
 ## Reopening the Plan
 

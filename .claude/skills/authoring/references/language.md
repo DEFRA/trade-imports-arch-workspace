@@ -1,10 +1,10 @@
 # Language
 
-This file lists the words, phrases and patterns that technical text in this workspace does not use, each with its repair. The authoring skill reads this file with `writing.md` before drafting, editing or writing a short artefact, and applies every row in the closing pass. `hedy prose check` reads these rows and reports each listed form it finds in a draft, and five patterns that need no reading: an em dash, a spaced en dash, a curly quote, `N/A` and a sentence that ends on `it`. The reading applies every other rule.
+This file lists the words, phrases and patterns that technical text in this workspace does not use, each with its repair. The authoring skill reads this file with `writing.md` before drafting, editing or writing a short artefact. The skill applies every row in the closing pass. `hedy prose check` reads these rows and reports each listed form it finds in a draft. The check also finds six patterns without a reader: an em dash, a spaced en dash, a curly quote, `N/A`, a sentence that ends on `it` and an action verb followed by `no` and a noun. The reading applies every other rule.
 
 The rows apply to every document, pull request body, ticket and commit message. Fenced code, inline code, blockquotes, URLs and front matter are exempt. The `you` row applies to documents for people and not to instructions written for an AI agent, such as a `SKILL.md`, `CLAUDE.md` or `AGENTS.md`, because an instruction may address the agent directly.
 
-To add a row, put each form in backticks in the Term cell and write the repair as the words to use instead or the fact to state. A trailing `*` stands for any ending, so `utilis*` covers every form. Two phrases in a Term cell change how the check applies a row: "documents for people only" limits the row to documents for people, and "in lower case" makes the row match lower case only. A rule about the pattern of a sentence, a heading or a punctuation mark is not a word, and belongs under "Patterns".
+To add a row, put each form in backticks in the Term cell and write the repair as the words to use instead or the fact to state. A trailing `*` stands for any ending, so `utilis*` covers every form. Two phrases in a Term cell change how the check applies a row. The phrase "documents for people only" limits the row to documents for people. The phrase "in lower case" makes the row match lower case only. A rule about the pattern of a sentence, a heading or a punctuation mark is not a word, and belongs under "Patterns".
 
 ## Banned Words and Phrases
 
@@ -30,8 +30,9 @@ Replace every use. There is no literal sense to keep.
 | `cuts a tag`, `cuts a release`, `cut a release`, `wires up`, `wired up`, `plumbs in`, `plumbed in`, `bolts on`, `bolted on`, `hooks into`, `hooked into`, `tears down`, `torn down`, `tear down`, `navigate to`, `reboot*` | name the operation: creates a tag, publishes a release, connects, configures, subscribes to, deletes, go to, restart |
 | `whitelist*`, `blacklist*`, `slave`, `slaves`, `dummy`, `grandfathered`, `man-hours`, `man hours`, `chairman`, `crazy`, `insane`, `blind spot*` | allow list, block list, replica or worker, placeholder, legacy or exempt, work-hours, chair, unreasonable, gap |
 | `defense`, `offense`, `pretense`, `fill out`, `check a box`, `check the box`, `on the weekend`, `different than`, `gotten`, `cell phone`, `zip code`, `parking lot`, `elevator`, `vacation`, `math`, `cybersecurity`, `percent`, `specialty` | British usage: defence, offence, fill in, tick a box, at the weekend, different from, got, mobile phone, postcode, car park, lift, holiday, maths, cyber security, per cent, speciality |
-| `for the benefit of`, `has nothing to ask`, `have nothing to ask`, `falls away`, `fall away`, `on the merits`, `goes and fetches`, `go and fetch` | essay idiom: that only X would use, needs no further input from, no longer applies, for the reasons given, fetches |
+| `for the benefit of`, `has nothing to ask`, `have nothing to ask`, `falls away`, `fall away`, `on the merits`, `goes and fetches`, `go and fetch` | essay idiom: that only X would use, does not need further input from, no longer applies, for the reasons given, fetches |
 | `names no`, `name no`, `naming no`, `named no` | state what is absent and where: "a relationship with no organisation", "the organisation identifier is empty" |
+| `need no`, `needs no`, `needed no`, `needing no` | does not need: "internal calls do not need an Azure application registration" |
 | `portal` in lower case as a generic noun | website or service. A proper noun such as "CDP Portal" and a URL pass unchanged |
 
 ## Words to Examine
@@ -50,6 +51,7 @@ Each of these has a literal sense that stays. Replace every other use with the r
 | `alone` after a noun | where it restricts the subject ("the front door alone holds"), lead with what is restricted: "access to the store is restricted to the front door"; keep it for the by-itself sense ("expiry alone ends no provider session") or write "by itself" |
 | `only`, `just`, `solely`, `merely`, `exclusively`, `purely` | ask if a rewrite can express the meaning without using the word: lead with what is restricted, "access to the store is restricted to the front door", or drop a restriction that adds nothing, "receives the plan and `writing.md`" |
 | `price`, `prices`, `priced`, `ride`, `rides`, `bite`, `bites`, `spend`, `spends`, `spent`, `buy`, `buys`, `kill`, `kills`, `hang on`, `hangs on`, `collapse`, `collapses`, `leak`, `leaks`, `land`, `lands`, `landed`, `foreclose`, `forecloses`, `soften`, `softens`, `softened`, `softening`, `bootstrap`, `bootstraps`, `bootstrapped`, `bootstrapping`, `axis`, `axes`, `posture`, `postures` | metaphor candidate: keep a literal use; rewrite a figurative use around the mechanism, not another metaphor |
+| `reach`, `reaches`, `reached`, `reaching` | keep for a value, time or conclusion reached ("the session reaches its absolute end"), and write `reachable` or `unreachable` for network reachability; otherwise name the interaction the verb stands for, as the Interaction Verbs section of `language.md` sets out: which component sends what to which, through what, and when |
 | `held open under`, `argued under`, `its case is made`, `stated below the table`, `collected under`, `point back to`, `points back to` | ledger voice: state the status or pointer in plain words, "that is still an open question (see X)" |
 | `frictionless`, `intuitive`, `mission-critical`, `enterprise-grade`, `future-proof`, `unlock*`, `harness*`, `elevate*`, `introducing`, `say hello to`, `meet the`, `comprehensive`, `best practice*`, `landscape`, `pivotal`, `crucial`, `vital` | hype: keep a literal use (a test harness, a raised privilege, a locked record); otherwise state the measured fact, list what is covered, or name the practice |
 | `agenda`, `collaborate`, `collaborates`, `collaborated`, `collaborating`, `counter`, `counters`, `dialogue`, `focus`, `focuses`, `focused`, `initiate`, `initiates`, `initiated`, `initiating`, `liaise`, `liaises`, `liaising`, `promote`, `promotes`, `promoted`, `promoting`, `hub`, `hubs` | keep a literal use (a meeting agenda, a numeric counter, an input focus, a release promotion, a network hub); otherwise state the action and who takes it: work with, start, speak to |
@@ -74,7 +76,7 @@ These words are used often in the estate, or in a literal sense that reading alo
 
 ## Patterns
 
-Each pattern is recognised by reading, and the repair is the whole fix.
+Each pattern is recognised by reading. The repair is the whole fix.
 
 | Pattern | Repair |
 | --- | --- |
@@ -92,3 +94,19 @@ Each pattern is recognised by reading, and the repair is the whole fix.
 | A curly quote | a straight quote |
 | A semicolon in body text | split the sentence, or use a colon before a list |
 | `N/A` in text or a table cell | state the fact: "not applicable", "no data" or "not used" |
+
+## Interaction Verbs
+
+`reach` and its forms stand in for an interaction between systems or people: a connection, a request, a message, a change taking effect or an action's effect. The verb hides which component acts, on what, and by what mechanism, so the reader cannot check the claim. Find the kind of use below, then state the fact the verb hides. Where the source does not state the fact, ask the author.
+
+| Use | Example | Fact to State | Rewrite |
+| --- | --- | --- | --- |
+| Network access | "a store that only the session service can reach" | which component connects, and the control that allows the connection: a network rule, a private endpoint or an allow list | "access to the store is restricted to the session service"; "the routes INS intends to expose are reachable from the internet"; "the session service connects to IDM through the outbound proxy" |
+| Request routing | "the browser reaches the proxy" | which component forwards the request, and what the request carries | "the browser sends every request to the proxy"; "the proxy forwards the request to the journey frontend" |
+| Data or message flow | "RoW CHEDs reach BTMS via the TIG change feed" | which system sends, which receives, push or pull, and the mechanism | "TIG publishes each RoW CHED to the change feed. BTMS polls the feed." |
+| Change propagation | "a change at IDM reaches the session" | the mechanism that applies the change, and when | "a change at IDM takes effect in the session at the next refresh" |
+| Scope of an action | "sign-out reaches the browser's cookies" | which items the action changes, and how | "sign-out clears the browser's cookies"; heading "Scope of Sign-Out" |
+| Token or cookie delivery | "a cookie in a response that reaches the browser afterwards" | which request or response carries the value | "a cookie in a response that the browser receives afterwards" |
+| Identity and tenant access | "how the service principal reaches each tenant" | how the identity authenticates, and the role or grant that authorises the identity | "how the service principal authenticates to each tenant, and the role the principal holds there" |
+| User navigation | "staff reach INS content by following links" | the route the person takes, and the check applied | "staff open INS content by following links from Dynamics" |
+| A value, time or conclusion reached | "the session reaches its absolute end"; "the review reached the same conclusion" | none | keep |
