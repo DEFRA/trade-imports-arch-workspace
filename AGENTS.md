@@ -123,11 +123,14 @@ and the words, phrases and patterns it rules out are listed with
 their repairs in `.claude/skills/authoring/references/language.md`.
 Every agent reads both before drafting prose, and a subagent brief names
 them, so the standard is in context before the first draft. The authoring
-skill, `.claude/skills/authoring/SKILL.md`, plans a page or deck with
-the author, hands the drafting to a fresh agent, line edits an existing
-page, and writes pull request bodies, tickets and commit messages.
+skill, `.claude/skills/authoring/SKILL.md`, proposes a skeleton for the
+author to write a page or deck from, then checks the author's page and
+has a cold reader read it, and reports without changing the page. The
+skill also line edits an existing page, and writes pull request bodies,
+tickets and commit messages. The model behind the skill, with its flow,
+is in `.claude/best-practices/writing/authoring-model.md`.
 
-`hedy prose check` finds every listed word and five literal
+`hedy prose check` finds every listed word and six
 patterns in a draft, and the authoring skill runs the check after its
 closing pass. The closing pass applies every other rule of `writing.md`
 and `language.md` by reading. To ban a word, add a row to `language.md`,
