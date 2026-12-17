@@ -53,6 +53,20 @@ A machine set up before the workspace dropped its fixed location may still have 
 
 `hedy` is the workspace's command-line tool for Jira and Confluence, a Node 24 program kept in `hedy/`. `make install` installs `hedy` on the PATH. `hedy auth` checks the Atlassian credentials and shows only display names. `hedy jira ticket <key>` reads one Jira issue, and `hedy jira search '<jql>'` reads the issues a JQL query matches. `hedy confluence page <reference>` reads one Confluence page by id, URL or share link and prints the page as markdown. `hedy jira create --from <manifest>` creates a Jira issue and `hedy jira describe <key> --from <file>` replaces an issue's description, and each sends nothing until `--confirm <planId>` names the plan its dry run printed. `hedy confluence publish <page>` publishes one docs page to Confluence after its pre-flight, at once. `hedy workspace check` checks the machine and the checkout against the expected setup and names the next step for each failed check. Run `hedy` on its own in a terminal to open a menu that reaches every command and asks for a confirmation of each write after showing its plan or pre-flight. Agents call the commands with `--json`. Add `--json` to any command for one machine-readable line holding the result or the errors. Prefer `hedy <command> --json` over ad-hoc `curl` or `jq` against Jira or Confluence.
 
+## Writing a page with the authoring skill
+
+The authoring skill takes a technical page or slide deck through five steps. The author writes every sentence of the page. The AI asks, proposes the structure, draws figures from sourced facts and reads the page as its first reader. The AI does not write or change the page's prose. `hedy` runs the checks that must give the same answer twice.
+
+![The authoring flow in three lanes: the author, the AI and hedy. The author leads the brief and the draft. The AI leads the skeleton and the read. hedy reads the sources for the brief, checks and draws the figures for the skeleton, checks words and diagrams at the read, and runs the gate before the page is published. After the read, the author revises the draft.](.claude/best-practices/writing/diagrams/authoring-flow.svg)
+
+1. **Brief.** The author talks the page through. The author and the AI agree the reader, the page's one-sentence answer and the questions the reader brings.
+2. **Skeleton.** The AI proposes each section's heading, point and facts with their sources, and draws the figures. The author edits and agrees the skeleton.
+3. **Draft.** The author writes the prose in the page file.
+4. **Read.** A cold reader, an agent that has not seen the conversation, answers the reader's questions from the page and lists what it could not follow. The read changes nothing on the page.
+5. **Gate.** `hedy prose check` and `hedy diagram check` run before the page is published with `hedy confluence publish`.
+
+Start with `/authoring` in a Claude Code session. The skill is `.claude/skills/authoring/SKILL.md`, the model behind the skill is in `.claude/best-practices/writing/authoring-model.md`, and the house writing standard on a page is `.claude/best-practices/writing/writing-on-a-page.md`.
+
 ## Inside `.claude/`
 
 The layout follows Claude Code's [project `.claude` directory](https://code.claude.com/docs/en/claude-directory), plus this workspace's own conventions. Rows marked *workspace convention* are directories Claude Code does not read by name - they are how this repo organises itself.

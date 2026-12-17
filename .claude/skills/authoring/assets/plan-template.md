@@ -2,11 +2,11 @@
 
 The skeleton of a new document is divided between two files. Each part of the skeleton is written in exactly one of the files. The page file holds what becomes the page: the title, the opening, the governing thought, and each section's heading, point, checklist of main points and facts. The plan holds the rest: the reader, the purpose, the detail rule, the exclusions, the background files, the owned text, the questions and the open items. The planning conversation in [planning.md](../references/planning.md) produces both files. An author may also write both files by hand. The author writes the prose in place, in the page file.
 
-The full form serves a new document or slide deck, the line-edit form an existing page, and the short-artefact form a pull request body, ticket or commit message. Both files keep the labels and headings below exactly. The completeness rules below are checked by reading.
+The full form serves a new document or slide deck, and the short-artefact form a pull request body, ticket or commit message. Both files keep the labels and headings below exactly. The completeness rules below are checked by reading.
 
 ## Layout Rules
 
-- The plan's line 1 names the form: `Form: full`, `Form: line edit` or `Form: short artefact`.
+- The plan's line 1 names the form: `Form: full` or `Form: short artefact`.
 - A plan field is one line: `Label: value`.
 - A question is a list item `- Q<n>: <question> Section: <heading>`, numbered from 1. Each question is one that a section's point raises in the reader. `Section:` gives the heading of the page section that answers the question.
 - An open item is `- Open: <point>`, followed by an indented `Answer: <answer>` or `Answer: [pending]`.
@@ -14,12 +14,11 @@ The full form serves a new document or slide deck, the line-edit form an existin
 - In `Excludes`, `Background` and `Owned text`, `none` counts as a value.
 - In the page scaffold, the opening and the governing thought are checklist items under the title, each labelled `Opening:` or `Governing thought:`.
 - A section starts with a level-2 heading whose text is the heading the page will use. Under the heading come the `**Point.**`, `**Form.**` and `**Image.**` paragraphs, then the main points, then the facts.
-- A main point is a claim that the reader must understand after reading the page, written as a checklist item: `- [ ] <one claim in one sentence>`. The checklist holds every point the section must cover, in the order the reader needs them, with no limit on the count. The author ticks each point once the prose covers the point. A slide has one main point, which is the slide's point.
-- A fact is a list item under `Facts:`, written as terse data and ending on `[source: <reference, with version or date>]`, such as `` `SameSite=Lax`: the browser sends the cookie on a top-level GET, and withholds it on a cross-site POST [source: MDN, SameSite, read 7 December 2026] ``. A fact supports a main point. The author phrases the fact in the prose. A section with no facts reads `Facts: none`.
-- A section that the author writes has no length target, because the checklist shows when the section is done. When an agent drafts the page, each section also has a `**Words.**` paragraph with the section's word allotment, or a slide's word count.
+- A main point is a claim that the reader must understand after reading the page, written as a checklist item: `- [ ] <one claim in one sentence>`. The checklist holds every point the section must cover, in the order the reader needs them, with no limit on the count. The author may tick each point once the prose covers the point, and ticking is optional. A slide has one main point, which is the slide's point.
+- A fact is a list item under `Facts:`, written as terse data and ending on `[source: <reference, with version or date>]`, such as `` `SameSite=Lax`: the browser sends the cookie on a top-level GET, and withholds it on a cross-site POST [source: MDN, SameSite, read 7 December 2026] ``. A fact supports a main point. The author phrases the fact in the prose. Where the source is not agreed, the fact states the status in words, such as "stated as proposed" or "open question". A section with no facts reads `Facts: none`.
+- A section has no length target, because the checklist shows when the section is done. In a slide deck, each slide also has a `**Words.**` paragraph with the slide's word count.
 - The skeleton's lines are the checklist items, the `Facts:` lists and the bold-labelled paragraphs. The author deletes these lines once the prose covers every point. A page that still holds a skeleton line is not written.
-- A full plan is complete when every plan field holds a value, every question names a section on the page, and the page scaffold has the title, the opening, the governing thought, and in every section a point, a form, an image or none, at least one main point and facts or `Facts: none`. For an agent draft, every section also has its words.
-- A line-edit plan is complete when every field holds a value, every section has `Point` and `Answers`, and some section's `Answers` names every question. Main points, facts, images and lengths belong to the full form only.
+- A full plan is complete when every plan field holds a value, every question names a section on the page, and the page scaffold has the title, the opening, the governing thought, and in every section a point, a form, an image or none, at least one main point and facts or `Facts: none`.
 - A short-artefact plan holds a `Purpose` and at least one point. No file check runs. The skill asks the author for anything missing.
 
 ## Full Form
@@ -67,29 +66,6 @@ The page scaffold:
 Facts:
 
 - <terse data that supports a main point> [source: <reference>]
-```
-
-## Line-Edit Form
-
-The skill proposes this plan from the page. Every point in the plan is a point that the page already makes. The skill edits the page once the author agrees the plan.
-
-```
-Form: line edit
-Page: <path of the page>
-Reader: <role, what the reader knows>
-Purpose: <what the reader can do after reading>
-Document type: <the page's type>
-
-## Questions
-- Q1: <a question the page answers>
-
-## Section: <the page's heading>
-Point: <the section's point, taken from the page>
-Answers: Q1
-
-## Open Items
-- Open: <a question the edit raises>
-  Answer: <the author's answer, or [pending]>
 ```
 
 ## Short-Artefact Form

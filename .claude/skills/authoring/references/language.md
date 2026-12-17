@@ -1,6 +1,6 @@
 # Language
 
-This file lists the words, phrases and patterns that technical text in this workspace does not use, each with its repair. The authoring skill reads this file with `writing.md` before drafting, editing or writing a short artefact. The skill applies every row in the closing pass. `hedy prose check` reads these rows and reports each listed form it finds in a draft. The check also finds six patterns without a reader: an em dash, a spaced en dash, a curly quote, `N/A`, a sentence that ends on `it` and an action verb followed by `no` and a noun. The reading applies every other rule.
+This file lists the words, phrases and patterns that technical text in this workspace does not use, each with its repair. `hedy prose check` reads these rows and reports each listed form it finds in a text. An author or an agent opens this file to look up the repair for a finding or to add a row, and does not need to read the file in full. The check also finds six patterns without a reader: an em dash, a spaced en dash, a curly quote, `N/A`, a sentence that ends on `it` and an action verb followed by `no` and a noun. The cold reader of the authoring skill applies the other rules of `writing.md` by reading.
 
 The rows apply to every document, pull request body, ticket and commit message. Fenced code, inline code, blockquotes, URLs and front matter are exempt. The `you` row applies to documents for people and not to instructions written for an AI agent, such as a `SKILL.md`, `CLAUDE.md` or `AGENTS.md`, because an instruction may address the agent directly.
 

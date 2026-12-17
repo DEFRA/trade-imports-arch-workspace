@@ -6,7 +6,7 @@ Planning has three exchanges with the author. The opening questions come first. 
 
 ## Role Limits
 
-In planning, you read and organise the material. You do not check facts, produce new findings from the data, write the document's prose or draw images. A preview sentence shows the effect of a choice and is never draft text for the page. An image is described in the page scaffold and drawn when the page is written. Where the material is silent on a point, contradicts itself or rests on a record not yet agreed, the point becomes an open item for the author. You never fill the gap yourself. The author chooses the material and owns every judgement about content, including whether a claim is true.
+In planning, you read and organise the material. You do not check facts, produce new findings from the data or write the document's prose. A preview sentence shows the effect of a choice and is never draft text for the page. An image is described in the page scaffold. Once the author agrees the section's point, you draw the image from the section's facts and from nothing else, as `SKILL.md` sets out under Skeleton. Where the material is silent on a point, contradicts itself or rests on a record not yet agreed, the point becomes an open item for the author. You never fill the gap yourself. The author chooses the material and owns every judgement about content, including whether a claim is true.
 
 ## Source Material
 
@@ -14,11 +14,12 @@ Read every file, record and page the author points at before you ask the author 
 
 ## Opening Questions
 
-Ask the three questions with the question tool, one question per page. Each page offers two or three suggested answers drawn from the material, each with a preview sentence, and the author can answer in their own words through Other:
+Ask the four questions with the question tool, one question per page. Each page offers two or three suggested answers drawn from the material, each with a preview sentence, and the author can answer in their own words through Other:
 
 1. The reader, and the reader's next action after reading.
 2. The things that matter most. The question text says that the author can write a paragraph of their own in Other, with no limit on the number of things.
 3. The depth of the page: how far into the mechanism, the configuration or a worked case the page goes.
+4. The standing of the page's main claims: which are decided, which are proposals, and which are open questions. The author holds this knowledge, which the material often lacks. Record the answer in each fact's status and in the plan's Open Items.
 
 Never ask the author for one sentence or for a short list of points, because authors find both hard to give. You distil the governing thought and the points from the author's paragraph and the material.
 
@@ -60,7 +61,7 @@ Each section of the page scaffold holds:
 - **Facts.** The material behind the main points, as terse data with a source: a value, a name, a rule or a short quotation, such as `` `SameSite=Lax`: sent on a top-level GET, withheld on a cross-site POST ``. A fact is never a finished sentence, so the author phrases each fact in the prose.
 - **Form.** Chosen by the type of information, to "Choosing a form" in writing.md: prose for a concept or causal explanation, a numbered list for ordered steps, a table for facts compared across the same fields, and a diagram for a structure or sequence.
 - **Image.** The image's content and the reader's need for the image, or none. Rank the images by the gain each gives the reader, and propose fewer images rather than more.
-- **Words.** A word allotment for the section, set only when the author asks an agent to draft. The allotments add up to the page's length. The longest section is the one the reader most needs. A section that the author writes has no length, because the checklist says when the section is done.
+- **Words.** A slide's word count, in a slide deck. A page section has no length, because the checklist says when the section is done.
 
 Select the facts against each main point, so that each fact serves one main point. A main point with no material behind it becomes an open item, because a gap found after writing costs a rewrite. Each fact ends on its source with the version or date. Where a source is not agreed, the fact records the status in words, such as "stated as proposed".
 
@@ -83,7 +84,7 @@ The author edits both files directly: the headings, points, main points and fact
 
 ## Skeleton Changes
 
-Writing may reopen the skeleton, because writers revise their goals while writing. A section's point sits beside the section's prose, so an author who changes the point while writing edits the `**Point.**` line in the same file. A change to the reader or the purpose goes in the plan, so the cold reader reads the page as the right reader. When the optional drafting agent returns a point the facts do not support, or a section that does not hold together, take the question back to the author. Change the scaffold copy or the plan, check the skeleton again and restart the drafting from the changed skeleton. Never patch the draft in place of the skeleton.
+Writing may reopen the skeleton, because writers revise their goals while writing. A section's point sits beside the section's prose, so an author who changes the point while writing edits the `**Point.**` line in the same file. A change to the reader or the purpose goes in the plan, so the cold reader reads the page as the right reader.
 
 ## Slide Decks
 
