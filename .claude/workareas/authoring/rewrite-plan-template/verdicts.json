@@ -1,0 +1,250 @@
+[
+  {
+    "pair": "P01",
+    "pick": "original",
+    "close": true,
+    "reason": "The original keeps \"The author writes the prose in place, in the page file\" beside the page file's contents, where it explains \"what becomes the page\". The rewrite's opening, \"is divided between two files\", is plainer than \"lives in two files\", but its last sentence arrives after \"An author may also write both files by hand\" and reads as part of that alternative.",
+    "substanceDiffers": false,
+    "substanceNote": "",
+    "restates": [],
+    "unclear": [
+      {
+        "version": "rewrite",
+        "sentence": "The author writes the prose in place, in the page file.",
+        "understood": "I first took it as a detail of the hand-written route named in the sentence before: an author who writes both files by hand also writes the prose in the page file.",
+        "question": "Does the author write the prose in the page file in every case, or only when the author wrote the skeleton by hand?",
+        "cause": "The ordering: the sentence follows \"An author may also write both files by hand\", and both sentences have the author writing, with different objects."
+      }
+    ],
+    "undefinedTerms": []
+  },
+  {
+    "pair": "P02",
+    "pick": "rewrite",
+    "close": false,
+    "reason": "\"A plan or page scaffold keeps the labels and headings of its form exactly as shown below\" says which labels belong to which file. The original's \"Both files\" follows a sentence about three forms, so I had to go back to find which two files it meant.",
+    "substanceDiffers": true,
+    "substanceNote": "The original binds \"both files\", which are the page file and the plan of the full form. The rewrite binds \"a plan or page scaffold\" to \"its form\", which also covers a line-edit plan and a short-artefact plan, where there may be one file.",
+    "restates": [],
+    "unclear": [
+      {
+        "version": "original",
+        "sentence": "Both files keep the labels and headings below exactly.",
+        "understood": "The page file and the plan keep the labels, but the sentence before listed three forms, so I first looked for two of the three forms.",
+        "question": "Does the rule apply to the line-edit form and the short-artefact form, which may not have two files?",
+        "cause": "\"Both files\" directly after a sentence that lists three forms and no file."
+      }
+    ],
+    "undefinedTerms": [
+      {
+        "version": "rewrite",
+        "term": "page scaffold",
+        "understood": "The skeleton content inside the page file, as SKILL.md uses the term.",
+        "question": "Is the page scaffold the same thing as the page file that the first paragraph names, or the content in that file?",
+        "cause": "The page's first paragraph says \"page file\", and this sentence uses a second name without joining the two."
+      }
+    ]
+  },
+  {
+    "pair": "P03",
+    "pick": "rewrite",
+    "close": false,
+    "reason": "\"the highest rung, the lowest rung\" tells me which rungs the field names. \"both rungs\" assumes I know there are two and which two.",
+    "substanceDiffers": true,
+    "substanceNote": "The original says \"both rungs\", which states that there are exactly two rungs. The rewrite says \"the highest rung, the lowest rung\", which allows rungs between them.",
+    "restates": [],
+    "unclear": [
+      {
+        "version": "original",
+        "sentence": "`Detail` names both rungs and the test a detail passes to descend.",
+        "understood": "The Detail field names two levels of detail and a test that lets a detail go to the lower level.",
+        "question": "Which two rungs, and of what ladder?",
+        "cause": "\"both rungs\", with no earlier sentence that says the ladder has two."
+      }
+    ],
+    "undefinedTerms": [
+      {
+        "version": "original",
+        "term": "rung",
+        "understood": "A level of detail on some ladder that the detail rule uses.",
+        "question": "What is the ladder, and what does a detail descend from and to?",
+        "cause": "\"rungs\" and \"descend\" are used with no ladder named in the context, in writing.md or in SKILL.md."
+      },
+      {
+        "version": "rewrite",
+        "term": "rung",
+        "understood": "A level of detail on some ladder that the detail rule uses.",
+        "question": "What is the ladder, and what does a detail descend from and to?",
+        "cause": "\"rung\" and \"descend\" are used with no ladder named in the context, in writing.md or in SKILL.md."
+      }
+    ]
+  },
+  {
+    "pair": "P04",
+    "pick": "rewrite",
+    "close": false,
+    "reason": "\"`Section:` gives the heading of the page section that answers the question\" ties the sentence to the label in the pattern. The original's \"The heading names the page section\" left me to match \"the heading\" to `<heading>` myself.",
+    "substanceDiffers": false,
+    "substanceNote": "",
+    "restates": [],
+    "unclear": [
+      {
+        "version": "original",
+        "sentence": "The question is the one a section's point raises in the reader.",
+        "understood": "Each question is a question that some section's point makes the reader ask.",
+        "question": "Is the section whose point raises the question the same section that `Section:` names as answering it?",
+        "cause": "\"the one a section's point raises\" names a section, and the next sentence names \"the page section that answers\", without saying whether they are one section."
+      },
+      {
+        "version": "rewrite",
+        "sentence": "Each question is one that a section's point raises in the reader.",
+        "understood": "Each question is a question that some section's point makes the reader ask.",
+        "question": "Is the section whose point raises the question the same section that `Section:` names as answering it?",
+        "cause": "\"a section's point raises\" and \"the page section that answers the question\" may or may not be one section."
+      }
+    ],
+    "undefinedTerms": []
+  },
+  {
+    "pair": "P05",
+    "pick": "rewrite",
+    "close": false,
+    "reason": "\"starts with a level-2 heading whose text is the heading the page will use\" reads once. The original's \"a level-2 heading with the heading the page will use\" uses \"heading\" for the markup and for the words, and I read it twice.",
+    "substanceDiffers": false,
+    "substanceNote": "",
+    "restates": [],
+    "unclear": [
+      {
+        "version": "original",
+        "sentence": "A section is a level-2 heading with the heading the page will use.",
+        "understood": "A section is a heading that carries another heading.",
+        "question": "Is the section only the heading line, or the heading and what comes under it?",
+        "cause": "\"a level-2 heading with the heading\", and \"A section is a ... heading\" when the next sentence puts content under the heading."
+      }
+    ],
+    "undefinedTerms": []
+  },
+  {
+    "pair": "P06",
+    "pick": "rewrite",
+    "close": false,
+    "reason": "The rewrite says what a main point is before how it is written: \"a claim that the reader must understand after reading the page\". The original gives the layout first and the meaning after the colon, as \"a thing the reader must come away with\".",
+    "substanceDiffers": false,
+    "substanceNote": "",
+    "restates": [],
+    "unclear": [
+      {
+        "version": "original",
+        "sentence": "A slide has one main point, its point.",
+        "understood": "A slide has one main point, and that main point is the slide's own point.",
+        "question": "Does \"its\" refer to the slide or to the main point?",
+        "cause": "\"its point\" set after a comma with no verb."
+      }
+    ],
+    "undefinedTerms": []
+  },
+  {
+    "pair": "P07",
+    "pick": "rewrite",
+    "close": true,
+    "reason": "The versions differ only in the first sentence. The rewrite's \"The item holds terse data and ends on\" gives the long example a sentence of its own, where the original runs \"written as terse data and ending on\" into the definition.",
+    "substanceDiffers": false,
+    "substanceNote": "",
+    "restates": [],
+    "unclear": [],
+    "undefinedTerms": []
+  },
+  {
+    "pair": "P08",
+    "pick": "rewrite",
+    "close": false,
+    "reason": "\"A section that the author writes has no length target\" states the rule directly. The original's \"A section has no length when the author writes\" says a section has no length at all, and \"when the author writes\" could be a time or a case.",
+    "substanceDiffers": false,
+    "substanceNote": "",
+    "restates": [],
+    "unclear": [
+      {
+        "version": "original",
+        "sentence": "A section has no length when the author writes, because the checklist says when the section is done.",
+        "understood": "No length is set for a section in the case where the author, not an agent, writes the page.",
+        "question": "Is it a limit, a target or a field that is absent, and does \"when the author writes\" mean during writing or in the author-written case?",
+        "cause": "\"has no length\" and \"when the author writes\"."
+      }
+    ],
+    "undefinedTerms": []
+  },
+  {
+    "pair": "P09",
+    "pick": "rewrite",
+    "close": true,
+    "reason": "\"The author deletes these lines\" and \"still holds a skeleton line\" name the thing each time. The original's \"them\" and \"one\" resolve, but \"one\" comes after \"every point\" and I checked it against \"point\" first.",
+    "substanceDiffers": false,
+    "substanceNote": "",
+    "restates": [],
+    "unclear": [],
+    "undefinedTerms": []
+  },
+  {
+    "pair": "P10",
+    "pick": "rewrite",
+    "close": false,
+    "reason": "The rewrite gives the plan, the scaffold and each section a sentence each, and writes \"an image or `none`\". The original puts all of it in one sentence, where \"a point, a form, an image or none, at least one main point and facts or `Facts: none`\" is hard to divide into items.",
+    "substanceDiffers": true,
+    "substanceNote": "The original makes the scaffold's contents part of the condition for \"A full plan is complete\". The rewrite ends that condition at the plan fields and the questions, and states the scaffold's contents as separate \"must\" requirements, so a reader may take a plan as complete while the scaffold is not.",
+    "restates": [],
+    "unclear": [
+      {
+        "version": "original",
+        "sentence": "A full plan is complete when every plan field holds a value, every question names a section on the page, and the page scaffold has the title, the opening, the governing thought, and in every section a point, a form, an image or none, at least one main point and facts or `Facts: none`.",
+        "understood": "A list of conditions on the plan and then on the scaffold, which I lost track of at the section parts.",
+        "question": "Does \"or none\" apply to the image only, or to the point and the form as well?",
+        "cause": "\"a point, a form, an image or none\" inside a longer list that has a second \"or\" at its end."
+      },
+      {
+        "version": "rewrite",
+        "sentence": "The page scaffold must also hold the title, the opening and the governing thought.",
+        "understood": "A further requirement on the scaffold, beside the plan's completeness.",
+        "question": "Is the scaffold's content part of what makes a full plan complete, or a separate requirement?",
+        "cause": "\"must also\" after a sentence of the form \"is complete when\", which changes from a definition to a requirement."
+      }
+    ],
+    "undefinedTerms": []
+  },
+  {
+    "pair": "P11",
+    "pick": "rewrite",
+    "close": false,
+    "reason": "\"Each question must also appear in the `Answers` line of at least one section\" has one reading. The original's \"some section's `Answers` names every question\" reads first as one section that names all the questions.",
+    "substanceDiffers": true,
+    "substanceNote": "Read as written, the original requires one section whose `Answers` names every question. The rewrite requires each question to appear in at least one section's `Answers` line, which several sections can meet between them.",
+    "restates": [],
+    "unclear": [
+      {
+        "version": "original",
+        "sentence": "A line-edit plan is complete when every field holds a value, every section has `Point` and `Answers`, and some section's `Answers` names every question.",
+        "understood": "One section must list all the questions in its `Answers`.",
+        "question": "Must one section name all the questions, or must each question be named by some section?",
+        "cause": "The order of \"some section's\" before \"every question\"."
+      },
+      {
+        "version": "rewrite",
+        "sentence": "The full form is the one form that holds main points, facts, images and word allotments.",
+        "understood": "Only the full form has those parts, so a line-edit plan has none of them.",
+        "question": "None, after a second reading.",
+        "cause": "\"is the one form that\" made me read \"one\" as a count before I read it as \"only\"."
+      }
+    ],
+    "undefinedTerms": []
+  },
+  {
+    "pair": "P12",
+    "pick": "rewrite",
+    "close": true,
+    "reason": "\"The skill edits the page once the author agrees the plan\" gives \"edits\" its object, and the three sentences each hold one step. The original's \"and edits once the author agrees the plan\" leaves the object out, but its meaning is clear on first reading.",
+    "substanceDiffers": false,
+    "substanceNote": "",
+    "restates": [],
+    "unclear": [],
+    "undefinedTerms": []
+  }
+]
