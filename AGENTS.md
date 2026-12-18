@@ -134,9 +134,8 @@ writes every sentence of the page. The skill asks, proposes the
 skeleton, draws figures from sourced facts, and has a cold reader read
 the author's page, and reports without changing the page. The skill
 also gives alternatives for sentences the author names, and writes pull
-request bodies, tickets and commit messages. The model behind the
-skill, with its flow, is in
-`.claude/best-practices/writing/authoring-model.md`.
+request bodies, tickets and commit messages. The section "Writing a
+page with the authoring skill" of the root `README.md` draws the flow.
 
 `hedy prose check` finds every listed word and six patterns, and the
 skill runs the check at the read and at the gate. The cold reader

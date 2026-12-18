@@ -65,7 +65,7 @@ The authoring skill takes a technical page or slide deck through five steps. The
 4. **Read.** A cold reader, an agent that has not seen the conversation, answers the reader's questions from the page and lists what it could not follow. The read changes nothing on the page.
 5. **Gate.** `hedy prose check` and `hedy diagram check` run before the page is published with `hedy confluence publish`.
 
-Start with `/authoring` in a Claude Code session. The skill is `.claude/skills/authoring/SKILL.md`, the model behind the skill is in `.claude/best-practices/writing/authoring-model.md`, and the house writing standard on a page is `.claude/best-practices/writing/writing-on-a-page.md`.
+Start with `/authoring` in a Claude Code session. The skill is `.claude/skills/authoring/SKILL.md`, and the house writing standard on a page is `.claude/best-practices/writing/writing-on-a-page.md`.
 
 ## Inside `.claude/`
 

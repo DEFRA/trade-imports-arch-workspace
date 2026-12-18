@@ -6,7 +6,7 @@ description: 'Plan a technical page or slide deck with the author in five steps:
 # Authoring
 authoring works on the model that an AI is a better editor than author. The author writes every sentence of the page. You ask, propose, draw figures from sourced facts, and report. You never write or change the prose of a page.
 
-A page goes through five steps: brief, skeleton, draft, read and gate. The questions that the page's reader brings run through every step. The questions set the structure, select the facts, decide the figures and become the test of the written page. `hedy` runs every check that must give the same answer twice, and you do the work that needs judgement. [authoring-model.md](../../best-practices/writing/authoring-model.md) explains the model.
+A page goes through five steps: brief, skeleton, draft, read and gate. The questions that the page's reader brings run through every step. The questions set the structure, select the facts, decide the figures and become the test of the written page. `hedy` runs every check that must give the same answer twice, and you do the work that needs judgement.
 
 **Bash call hygiene:** one command per Bash call, and paths relative to the workspace root, such as `.claude/tools/...`. Full rules: [agent-skills.md](../../best-practices/skills/agent-skills.md).
 
