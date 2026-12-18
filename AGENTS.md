@@ -121,17 +121,26 @@ run anywhere. Conventions shared by all skills:
 The house writing standard is `.claude/best-practices/writing/writing.md`,
 and the words, phrases and patterns it rules out are listed with
 their repairs in `.claude/skills/authoring/references/language.md`.
-Every agent reads both before drafting prose, and a subagent brief names
-them, so the standard is in context before the first draft. The authoring
-skill, `.claude/skills/authoring/SKILL.md`, plans a page or deck with
-the author, hands the drafting to a fresh agent, line edits an existing
-page, and writes pull request bodies, tickets and commit messages.
+An author reads the short copy,
+`.claude/best-practices/writing/writing-on-a-page.md`, before writing a
+page. An agent reads `writing.md` in full before writing a short
+artefact or reading a page against the standard. `language.md` is the
+list that `hedy prose check` applies, and an agent opens the file to
+look up a repair, not to read the file in full.
 
-`hedy prose check` finds every listed word and five literal
-patterns in a draft, and the authoring skill runs the check after its
-closing pass. The closing pass applies every other rule of `writing.md`
-and `language.md` by reading. To ban a word, add a row to `language.md`,
-and the check reads the row on its next run.
+The authoring skill, `.claude/skills/authoring/SKILL.md`, takes a page
+through five steps: brief, skeleton, draft, read and gate. The author
+writes every sentence of the page. The skill asks, proposes the
+skeleton, draws figures from sourced facts, and has a cold reader read
+the author's page, and reports without changing the page. The skill
+also gives alternatives for sentences the author names, and writes pull
+request bodies, tickets and commit messages. The section "Writing a
+page with the authoring skill" of the root `README.md` draws the flow.
+
+`hedy prose check` finds every listed word and six patterns, and the
+skill runs the check at the read and at the gate. The cold reader
+applies the other rules of `writing.md` by reading. To ban a word, add
+a row to `language.md`, and the check reads the row on its next run.
 
 ## Git, GitHub and pull requests
 

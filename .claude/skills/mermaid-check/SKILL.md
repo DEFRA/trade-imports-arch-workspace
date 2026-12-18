@@ -38,7 +38,7 @@ The two skills split on a clean line: **`mermaid-check` owns whether the diagram
 | Label wording, jargon, acronym on first use | `authoring` |
 | Whether the document needs the diagram | `authoring` |
 
-In practice: when the authoring skill's drafting agent draws a diagram, the agent checks the diagram here through the single-diagram entry point below. When this skill authors a diagram whose labels introduce a term the document has not used before, say so and hand that to `authoring` rather than settling the wording here.
+In practice: when the authoring skill draws a figure at its skeleton step, the session checks the diagram here through the single-diagram entry point below. When this skill authors a diagram whose labels introduce a term the document has not used before, say so and hand that to `authoring` rather than settling the wording here.
 
 The mechanical rules in the third row are the subset of `writing.md` that can be checked without reading the surrounding prose. Everything requiring document context stays with `authoring`.
 

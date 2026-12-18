@@ -1,10 +1,12 @@
 ---
 name: authoring
-description: 'Plan a new technical page or slide deck with the author from the material the author points at, then hand the drafting to a fresh agent that writes only from the agreed plan; line edit an existing page against a line-edit plan; or write a short artefact (a pull request body, a ticket or a commit message), all to the house writing standard. Puts every open point to the author as a question in one batch, and hands over the word counts and open questions. Triggers: "/authoring", "plan a page", "plan a deck", "help me plan this document", "write this page from the plan", "draft the document from my plan", "line edit this page", "write the pull request body", "write the ticket", "write the commit message". NOT for choosing the material, fact checking, synthesising analysis, review findings or scores, creating the pull request, commit or Jira issue itself (pr, commit, jira), or Mermaid syntax (mermaid-check). Distinct from /init, which scaffolds CLAUDE.md.'
+description: 'Plan a technical page or slide deck with the author in five steps: brief, skeleton, draft, read and gate. The skill asks, proposes the skeleton, draws figures from sourced facts, and has a cold reader read the page the author writes, reporting without changing the page. It also gives alternatives for sentences the author names, and writes a pull request body, ticket or commit message. Triggers: "/authoring", "plan a page", "plan a deck", "give me a skeleton", "help me plan this document", "read my page", "read my draft", "edit my page", "cold read this page", "give me alternatives for this sentence", "check my page before I publish", "write the pull request body", "write the ticket", "write the commit message". NOT for writing, rewriting or line editing the prose of a page, choosing the material, synthesising analysis, review findings or scores, creating the pull request, commit or Jira issue itself (pr, jira), or Mermaid syntax (mermaid-check). Distinct from /init, which scaffolds CLAUDE.md.'
 ---
 
 # Authoring
-authoring plans a new page or slide deck with the author, hands the drafting to a fresh agent that writes from the agreed plan, line edits a page that has a plan, and writes short artefacts, applying the team's standard the same way every time. The plan is the only source of content for drafting. A point the plan does not support goes to the author as a question and is never filled by you or the drafting agent. authoring does not check facts or synthesise analysis: the author chooses the material and owns every judgement about content, including whether a claim is true.
+authoring works on the model that an AI is a better editor than author. The author writes every sentence of the page. You ask, propose, draw figures from sourced facts, and report. You never write or change the prose of a page.
+
+A page goes through five steps: brief, skeleton, draft, read and gate. The questions that the page's reader brings run through every step. The questions set the structure, select the facts, decide the figures and become the test of the written page. `hedy` runs every check that must give the same answer twice, and you do the work that needs judgement.
 
 **Bash call hygiene:** one command per Bash call, and paths relative to the workspace root, such as `.claude/tools/...`. Full rules: [agent-skills.md](../../best-practices/skills/agent-skills.md).
 
@@ -12,122 +14,96 @@ authoring plans a new page or slide deck with the author, hands the drafting to 
 
 | Request | Path |
 | --- | --- |
-| A new page or slide deck with no agreed plan | Planning a Document, then Writing a Document |
-| A new document with a full plan the author agrees | Writing a Document |
-| An existing page whose wording needs improving | Line Editing a Document |
+| A new page or slide deck | Brief, then Skeleton |
+| A page the author has written, or asks to have read or edited | Read |
+| Alternatives for sentences the author names | Alternatives on Request |
+| A page the author is about to publish | Gate |
 | A pull request body, a ticket or a commit message | Writing a Short Artefact |
 
-An existing page that needs sections added, removed or reordered needs a structural edit, which is planning: the page and its material go through Planning a Document, and the page then follows the writing path. A plan the author wrote by hand from [plan-template.md](assets/plan-template.md) goes to Writing a Document once the plan passes its check.
+A request to draft, rewrite or line edit a page is outside the skill, because the author writes the page. Say so, and offer a read, or alternatives for the sentences the author names. An existing page that needs sections added, removed or reordered goes through Brief and Skeleton, and the author then writes the changed sections.
 
 ## Read List
 
-- Always read [writing.md](../../best-practices/writing/writing.md) in full before writing a word.
-- Always read [language.md](references/language.md) with `writing.md`: the words, phrases and patterns ruled out, each with its repair.
-- Read [planning.md](references/planning.md) when planning a page or deck, before reading the material.
-- Always read the plan before drafting or editing: its form, reader, purpose, document type, opening, governing thought, detail rule, exclusions, questions, sections with their delivery lines, and open items.
-- Read [line-editing.md](references/line-editing.md) only when line editing, after reading the page and its plan.
-- Read [plan-template.md](assets/plan-template.md) when a plan is written or proposed, and when checking a plan.
+- Read [planning.md](references/planning.md) before the brief and the skeleton, before reading the material.
+- Read [plan-template.md](assets/plan-template.md) when a plan or a skeleton is written, proposed or checked.
+- Read [reading.md](references/reading.md) before a read or a request for alternatives. It names the two briefs it uses, [reader-brief.md](assets/reader-brief.md) and [writer-brief.md](assets/writer-brief.md).
+- Read the plan before a read, when the page has one.
+- Read [writing.md](../../best-practices/writing/writing.md) in full before writing a short artefact, and before judging a breach the reader reports.
+- [language.md](references/language.md) is the list that `hedy prose check` applies. Do not read the file in full. Open the file to look up the repair for a finding, or to add a row.
 
-The material stays with the planning conversation. The drafting agent reads the plan, `writing.md`, `language.md` and the drafting sections of this file, and holds no analysis corpus, no neighbouring page and no summary of the conversation.
+The material stays with the planning conversation. The cold reader and a writer receive the files their briefs name and nothing else.
 
-## Checks
+## Brief
 
-- The plan is checked by reading the plan against [plan-template.md](assets/plan-template.md) before drafting or editing. Drafting or editing stops on any missing part, which goes to the author.
-- `hedy prose check --json <file>` checks a draft against the word tables of `language.md` and six patterns, and a short artefact goes through `hedy prose check --json --stdin --label <artefact>`. The check runs after the closing pass, and a failing run is a failing pass. Reword each banned and pattern finding with the repair the finding gives, then run the check again. Keep the word of an examine finding where the sense is literal, and reword the sentence otherwise.
-- The closing pass applies every rule in `writing.md` and every row in `language.md` by reading, including the rules the check cannot see, such as headings in title case and FAQ voice. A clean check proves only that the listed words and the six patterns are absent.
+Follow [planning.md](references/planning.md). Read every file, record and page the author points at. Read a Confluence page through the confluence-read skill and a Jira ticket through the jira skill. Ask the four opening questions. Then write the plan's fields, the opening and the governing thought, and derive the questions the reader brings.
 
-## Planning a Document
+The brief is agreed when the author accepts the reader, the purpose, the document type, the governing thought and the questions. Each later step works from the questions, so do not start the skeleton on questions the author has not seen.
 
-Follow [planning.md](references/planning.md). The planning conversation reads the material the author points at, agrees the plan with the author through question prompts with previews, and writes the plan beside the material. Planning ends when the author agrees the plan and the plan passes its check. A slide deck follows the same conversation, with one section per slide and one point per slide.
+## Skeleton
 
-## Writing a Document
+Follow [planning.md](references/planning.md). Write the page scaffold in the full form of [plan-template.md](assets/plan-template.md): each section's heading, point, form, image, main points and facts. Each fact ends on its source, and states the source's status where the source is not agreed. Where the material supports more than one grouping of the sections, put two or three groupings to the author in the batch of questions.
 
-1. **Start.** Read the plan against `plan-template.md`, and draft only from a complete plan, as the template's completeness rules define. On any missing part, stop.
-2. **Hand the drafting to a fresh agent.** Start the drafting agent with the Agent tool and give the agent a name with the tool's `name` parameter, so that stage 3 can send the author's answers to that agent. The brief gives five paths: the plan, `writing.md`, `language.md`, this `SKILL.md` and the path for the draft. The brief tells the agent to read the plan, `writing.md` and `language.md` in full, to read only "The Drafting Brief" and the sections that brief names from `SKILL.md`, and to read no other file except through the mermaid-check skill. The brief carries no material, no summary of the planning conversation and no fact of your own, because drafting writes only from the plan.
-3. **Questions.** The agent returns the draft with its open points. Put every open point to the author in one batch, in the question form, and record each answer in the plan's Open Items. Send the answers to the named agent with SendMessage, so the agent replaces each placeholder from the plan and runs the closing pass again. An answer that changes a section's point reopens the plan: return to Planning a Document, then start a fresh drafting agent from the changed plan.
-4. **Hand over.** Write the hand-over report from the word count and open points the agent returns.
+Draw each image that the scaffold names once the author agrees the section's point. Draw from the section's facts and from nothing else. Follow the mermaid-check skill: check each Mermaid diagram with `hedy diagram check`, and draw a sequence diagram in the house style with `hedy diagram sequence`. Put the diagram, or the link to its file, under the section's `**Image.**` paragraph. A diagram that has not been checked is not finished.
 
-## The Drafting Brief
+Put every open point to the author in one batch, in the question form. Then read the plan and the page scaffold against the completeness rules of `plan-template.md`, and report each missing part. The skeleton is agreed when the author accepts the skeleton and the skeleton passes that check.
 
-You draft one document from its plan. Read the plan, `writing.md` and `language.md` in full. From `SKILL.md`, read only this section and the sections listed here: "Checks", "The Reverse Outline", "Explain and Rewrite", "The Question Form", "The Closing Pass" and "Resolving a Standard Breach". Read no other file except through the mermaid-check skill. Write the draft to the path the brief gives.
+## Draft
 
-1. **Draft each section.** Write the introduction from the plan's `Opening` and `Governing thought`: the situation, then the complication, then the governing thought. Each section makes its point from its own items and nothing else, in the form the plan chose, at the plan's detail rule, and leaving out what `Excludes` names. Write each section to its delivery lines, roughly one paragraph for each line. Each paragraph opens on the claim the rest of the paragraph supports. Write to the tone of voice, the plan's document type and the plan's forms in `writing.md`. Where the items do not support a point, put a bracketed placeholder in the draft and add the point to the questions. Never invent a fact.
-2. **Draw each image.** Draw each image the plan describes as a Mermaid diagram, from the section's items and the image's stated purpose. Straight after drawing each diagram, check it with `hedy diagram check --json --stdin --label <name>`, and once the draft is written, check the draft with `hedy diagram check <draft path> --json`. Fix every line the check names before the next step, because a diagram that has not been checked is not finished. The mermaid-check skill holds the authoring rules for diagrams, and that skill is the one procedure you load beyond the files this brief names.
-3. **Check each paragraph.** Run the reverse outline on every paragraph, and explain and rewrite on every sentence a reader would have to reconstruct.
-4. **Closing pass.** Run the closing-pass checklist on the whole document.
-5. **Read against the standard.** Read the whole draft once against the word, heading and punctuation rules in `writing.md` and every row in `language.md`, and reword each sentence that breaks one.
-6. **Return.** Return the draft's path, its word count and every open point in the question form. Ask the author nothing, because the session that started you puts the questions.
+The author writes the prose in the page file, under each section's point, main points and facts. The author may tick each main point, and ticking is optional. Once the prose covers every point, the author deletes the skeleton's lines.
 
-## Line Editing a Document
+You do not write the page's prose. When the author asks a question while writing, answer from the scaffold, the plan and their sources, and name the main point or the fact that holds the answer. When a section's point changes while the author writes, the author edits the `**Point.**` line in the same file. When the author says the page is written, run the read.
 
-1. **Read.** Read the page, then propose a line-edit plan in the line-edit form from the page itself, adding no point the page lacks. Edit only after the author agrees the plan and the plan reads complete against `plan-template.md`. Read `writing.md` and `language.md`, then `line-editing.md`.
-2. **Find defects.** Run the tests in `line-editing.md` and the reverse outline on every paragraph and sentence. List each defect before you change anything.
-3. **Edit.** Change only paragraphs with a found defect, using the repair rules in `line-editing.md` and explain and rewrite. Improve how each point is said and change no claim. A sentence with no job that carries a claim goes to the author as a question. Stop when a pass finds nothing new. Edit the file in place and commit nothing, so the author reads the line edit as a diff.
-4. **Questions.** Put every question to the author in one batch, in the question form. Record each answer in the plan's Open Items, then replace the placeholder with the answer.
-5. **Closing pass and hand over.** Run the closing pass on the whole page, then read the whole page once against the word, heading and punctuation rules in `writing.md` and every row in `language.md`, and reword each sentence that breaks one. Write the hand-over report, which lists each addition and each removal with its reason.
+## Read
+
+Follow [reading.md](references/reading.md):
+
+1. **Check.** A page that still holds a skeleton line is not written: list each leftover line, and stop. Otherwise run `hedy prose check` and `hedy diagram check`, and keep the results.
+2. **Cold read.** One cold reader answers the plan's questions from the page's headings and opening sentences, then from the whole page. The reader then flags each sentence it could not follow, each undefined term, each breach of `writing.md` and each cut candidate.
+3. **Report.** Hand the read report to the author with the hand-over report, and stop.
+
+The read changes nothing on the page. The author decides every change, and asks for a reread or for alternatives as the author sees fit.
+
+## Gate
+
+Run the gate when the author is about to publish a page, and after the author copies edits made on Confluence back into the page file.
+
+1. Run `hedy prose check --json <page>`. Report each banned and pattern finding with its line and the repair the finding gives. Report an examine finding only where the word's sense is figurative.
+2. Run `hedy diagram check <page> --json` when the page holds a diagram, and report each failing diagram with its line.
+3. Change nothing on the page. Apply a repair only when the author names the finding to repair.
+4. Publish through the confluence-publish skill, and only when the author asks to publish that page.
+
+A clean gate proves that the listed words and the six patterns are absent and that each diagram parses. A clean gate proves nothing more. The read is the step that tests whether the page answers its reader.
+
+## Alternatives on Request
+
+Follow "Alternatives on Request" in [reading.md](references/reading.md). A writer gives two or three alternatives for each sentence the author names, with the same claims. Apply an alternative only when the author names the alternative to apply.
 
 ## Writing a Short Artefact
 
-1. **Start.** Settle the artefact's purpose and points in the short-artefact form. When the purpose or a point is missing, ask the author. No file check runs.
+1. **Start.** Settle the artefact's purpose and points in the short-artefact form of `plan-template.md`. When the purpose or a point is missing, ask the author.
 2. **Draft.** Write the content of the artefact's type, as "Artefact Content" sets out below.
-3. **Check.** The artefact meets the same standard as a page: read the artefact against `writing.md` and `language.md` and reword each sentence that breaks a rule or holds a listed word. Then run the check that "Checks" names on the text. `create-pr.sh` refuses a pull request title or body that holds AI attribution or fails the check, and the `commit-msg` hook refuses such a commit message.
-
-## The Reverse Outline
-
-State the paragraph's point in one sentence. Then name each sentence's job against that point: claim, mechanism, evidence, condition, consequence or join. A sentence with no job is a removal candidate. When drafting, remove the whole sentence. When line editing, remove a sentence with no job that carries no claim, and send a sentence with no job that carries a claim to the author as a question. Never rewrite the paragraph shorter, because a condensation makes you the author of wording the page never had. Sentence length on its own is never the defect.
-
-## Explain and Rewrite
-
-Use this procedure on a sentence a reader would have to reconstruct, on a compression defect, and when the author asks for a rewrite. The procedure never changes a claim.
-
-1. **Explain.** Write the sentence's meaning in plain words, as if the reader had asked what you meant. Mark every part of the explanation that the source does not establish, because an explanation is generated text and can add claims the source never made.
-2. **Compare.** List the claims the source holds: every quantity, condition, modal, exception and relation. A part of the explanation outside that list is dropped or goes to the author as a question. Nothing in the list may go.
-3. **Rewrite.** Write the candidate from the supported part of the explanation, in simple language and the house voice. Check each sentence against the sentence rules in `writing.md`, and explain and rewrite each sentence that still fails. Stop where a further explanation would need a guess, and put that part to the author.
-4. **Decide.** Keep the candidate only when the candidate keeps every claim and the reader gains. Otherwise keep the source, which is a normal outcome. A failed attempt never widens the edit to the paragraph or the page.
+3. **Check.** Read the artefact against `writing.md`, and reword each sentence that breaks a rule. Then run `hedy prose check --json --stdin --label <artefact>` on the text. Reword each banned and pattern finding with the repair the finding gives, and run the check again. Keep the word of an examine finding where the sense is literal. `create-pr.sh` refuses a pull request title or body that holds AI attribution or fails the check, and the `commit-msg` hook refuses such a commit message.
 
 ## The Question Form
 
-Each open point becomes one question: a point the plan leaves open, a point the items do not support, a guess, a dropped claim, a reference or condition scope the text does not settle. Each question carries:
+Each open point becomes one question: a point the material leaves open, a point the facts do not support, a contradiction between sources, a claim whose standing the author has not given, or a choice between structures. Each question carries:
 
-1. The open point in one or two sentences, with its place in the draft.
-2. Two to four options, each with a preview sentence showing how the draft reads under that option.
-3. The recommendation first, labelled "(Recommended)", or a statement that the evidence favours no option.
+1. The open point in one or two sentences, with the section the point affects.
+2. Two to four options, each with a preview sentence that shows the plan or the skeleton under that option.
+3. The recommendation first, labelled "(Recommended)", with its reason in one sentence, or a statement that the evidence does not favour an option.
 
-While a question is open, the draft carries a bracketed placeholder at the point, such as `[open: retention period for event IDs]`. Collect every question and put the questions to the author in one batch at the questions stage, never one at a time while drafting. The question tool takes a few questions per call, so send the calls one after another with no other work between them.
-
-## The Closing Pass
-
-Read the whole document as one text, then check each item:
-
-1. The page answers each of the plan's questions, and the sections support the governing thought.
-2. The opening states the page's point.
-3. Each section joins to the section before, with no repetition between sections.
-4. Every pronoun still resolves after any removal.
-5. No removed unit stranded a transition.
-6. A fact repeated on the page has one home.
-7. A table or diagram and the prose beside the table or diagram keep distinct jobs.
-8. The page reads in one voice.
-9. No two statements on the page contradict each other. Two statements that cannot both hold go to the author as one question quoting both statements, and the drafting agent never resolves the pair by choosing one.
-
-Repair each failure as one local edit, then run the reverse outline on the changed paragraph.
-
-## Resolving a Standard Breach
-
-When reading finds a word, heading, punctuation mark or pattern that `writing.md` or `language.md` rules out, reword the sentence that holds the breach with the repair the rule or the row gives. Never delete a fragment to clear a breach. Read again until a pass finds nothing new. A breach in an author's heading is reworded too, and every renamed heading goes in the hand-over report.
+Collect every question and put the questions to the author in one batch, never one at a time. Ask a question only where the answer changes the plan or the skeleton. The question tool takes a few questions per call, so send the calls one after another with no other work between them. Record each answer in the plan's Open Items.
 
 ## The Hand-Over Report
 
-Count the words of each file before your first edit, or zero for a new file, and again at the end. `wc -w` gives both counts.
-
 ```
-authoring complete: <writing | line edit | short artefact>.
+authoring complete: <brief | skeleton | read | alternatives | gate | short artefact>.
 
-Files: <path>: <words before> to <words after> words
-Renamed headings: <old> to <new>, or none
-Additions and removals: <each added or removed unit with its reason>, on a line edit
+Files: <path>: <words> words
+Read: <n> questions, <n> not answered from the skim, <n> not answered from the page, <n> confusing, <n> undefined terms, <n> breaches, <n> cut candidates, report: <path to report.md>
 Open questions: <each question still open>, or none
-Checks: plan read against the template <pass>, closing pass against writing.md and language.md <pass>, hedy prose check <passed | n banned, m examine, k pattern>
-Nothing committed.
+Checks: skeleton read against the template <pass>, hedy prose check <passed | n banned, m examine, k pattern>, hedy diagram check <passed | n failing | no diagrams>
+The page's prose is unchanged. Nothing committed.
 ```
 
 When the report names more than one file, end with a map by intent: one line per task, in the form "To <task>, read <file>, <part>".

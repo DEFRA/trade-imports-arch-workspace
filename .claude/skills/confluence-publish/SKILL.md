@@ -17,7 +17,7 @@ Publishes one markdown page from the docs repo's `docs/` tree to Confluence thro
 | --- | --- |
 | "publish to confluence", "push to confluence", "publish page" | Steps 1 to 4 |
 
-NOT for validating diagrams without publishing (use `mermaid-check`), improving the page's wording (use `authoring`), publishing the whole configured set or a whole space (run `npm run publish:confluence` or `publish:confluence:space` in the docs repo directly), or the GitHub Pages site. Reading a page by id or URL is the `confluence-read` skill. Creating or updating a one-off page whose source of truth is Confluence itself is not supported until `hedy` gains a `confluence create` or `confluence update` command, and that command would never be a route for a `docs/` page.
+NOT for validating diagrams without publishing (use `mermaid-check`), a read of the page for clarity (use `authoring`), publishing the whole configured set or a whole space (run `npm run publish:confluence` or `publish:confluence:space` in the docs repo directly), or the GitHub Pages site. Reading a page by id or URL is the `confluence-read` skill. Creating or updating a one-off page whose source of truth is Confluence itself is not supported until `hedy` gains a `confluence create` or `confluence update` command, and that command would never be a route for a `docs/` page.
 
 ## Dependencies
 

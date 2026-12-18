@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 480" width="1340" height="480" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <style>
+      .h    { font-size: 18px; font-weight: 700; fill: #222; }
+      .sub  { font-size: 12.5px; fill: #555; }
+      .lane { font-size: 11.5px; font-weight: 700; fill: #888; letter-spacing: .08em; }
+      .bt   { font-size: 13px; font-weight: 700; fill: #222; }
+      .cap  { font-size: 10.5px; fill: #555; }
+      .edge { font-size: 10.5px; fill: #333; }
+      .mono { font-family: 'Menlo','Consolas','Courier New',monospace; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1340" height="480" fill="#ffffff"/>
+  <text class="h" x="40" y="34">The authoring flow: five steps, and the author writes the page</text>
+  <text class="sub" x="40" y="55">The reader's questions are agreed at the brief and tested at the read. hedy runs every check that must give the same answer twice.</text>
+
+  <!-- lanes -->
+  <rect x="20" y="76" width="1300" height="120" rx="8" fill="#fafafa" stroke="#bbb" stroke-dasharray="5 4"/>
+  <text class="lane" x="36" y="96">AUTHOR</text>
+  <rect x="20" y="216" width="1300" height="120" rx="8" fill="#fafafa" stroke="#bbb" stroke-dasharray="5 4"/>
+  <text class="lane" x="36" y="236">AI</text>
+  <rect x="20" y="356" width="1300" height="104" rx="8" fill="#fafafa" stroke="#bbb" stroke-dasharray="5 4"/>
+  <text class="lane" x="36" y="376">HEDY</text>
+
+  <!-- 1. brief, author lane -->
+  <rect x="60" y="110" width="220" height="64" rx="7" fill="#ffffff" stroke="#555"/>
+  <text class="bt" x="72" y="133">1. Brief</text>
+  <text class="cap" x="72" y="151">talks the page through, agrees the</text>
+  <text class="cap" x="72" y="165">reader, the answer and the questions</text>
+
+  <!-- 2. skeleton, AI lane -->
+  <rect x="320" y="250" width="220" height="64" rx="7" fill="#ffffff" stroke="#555"/>
+  <text class="bt" x="332" y="273">2. Skeleton</text>
+  <text class="cap" x="332" y="291">proposes points and sourced facts,</text>
+  <text class="cap" x="332" y="305">draws figures from the facts</text>
+
+  <!-- 3. draft, author lane -->
+  <rect x="580" y="110" width="220" height="64" rx="7" fill="#ffffff" stroke="#555"/>
+  <text class="bt" x="592" y="133">3. Draft</text>
+  <text class="cap" x="592" y="151">writes every sentence,</text>
+  <text class="cap" x="592" y="165">in the page file</text>
+
+  <!-- 4. read, AI lane -->
+  <rect x="840" y="250" width="220" height="64" rx="7" fill="#ffffff" stroke="#555"/>
+  <text class="bt" x="852" y="273">4. Read</text>
+  <text class="cap" x="852" y="291">a cold reader answers the questions</text>
+  <text class="cap" x="852" y="305">and reports, changing nothing</text>
+
+  <!-- 5. gate, hedy lane -->
+  <rect x="1090" y="384" width="210" height="60" rx="7" fill="#ffffff" stroke="#555"/>
+  <text class="bt" x="1102" y="405">5. Gate</text>
+  <text class="cap mono" x="1102" y="421">prose check, diagram check,</text>
+  <text class="cap mono" x="1102" y="435">confluence publish</text>
+
+  <!-- hedy support -->
+  <rect x="60" y="384" width="220" height="60" rx="7" fill="#ffffff" stroke="#999"/>
+  <text class="cap" x="72" y="403">reads the sources</text>
+  <text class="cap mono" x="72" y="419">hedy confluence page</text>
+  <text class="cap mono" x="72" y="433">hedy jira ticket</text>
+
+  <rect x="320" y="384" width="220" height="60" rx="7" fill="#ffffff" stroke="#999"/>
+  <text class="cap" x="332" y="403">checks and draws the figures</text>
+  <text class="cap mono" x="332" y="419">hedy diagram check</text>
+  <text class="cap mono" x="332" y="433">hedy diagram sequence</text>
+
+  <rect x="840" y="384" width="220" height="60" rx="7" fill="#ffffff" stroke="#999"/>
+  <text class="cap" x="852" y="403">checks words and diagrams</text>
+  <text class="cap mono" x="852" y="419">hedy prose check</text>
+  <text class="cap mono" x="852" y="433">hedy diagram check</text>
+
+  <!-- step arrows -->
+  <path d="M 280 142 L 300 142 L 300 282 L 318 282" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#arw)"/>
+  <path d="M 540 282 L 560 282 L 560 142 L 578 142" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#arw)"/>
+  <path d="M 800 158 L 820 158 L 820 282 L 838 282" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#arw)"/>
+  <path d="M 1060 282 L 1195 282 L 1195 382" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#arw)"/>
+
+  <!-- revise loop -->
+  <path d="M 950 250 L 950 126 L 802 126" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#arw)"/>
+  <text class="edge" x="838" y="118">the author revises</text>
+
+  <!-- hedy support links -->
+  <path d="M 170 384 L 170 176" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arw)"/>
+  <path d="M 430 384 L 430 316" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arw)"/>
+  <path d="M 950 384 L 950 316" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arw)"/>
+</svg>
